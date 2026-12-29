@@ -54,7 +54,7 @@ export function Footer() {
         <div className="f-logo">
           <img
             className="f-prismo"
-            src="/images/logo.svg#svgView(viewBox(110,95,2770,505))"
+            src="/images/logo-prismo.svg"
             alt=""
             width={2770}
             height={505}
@@ -62,7 +62,7 @@ export function Footer() {
           <i className="f-slot" />
           <img
             className="f-lab"
-            src="/images/logo.svg#svgView(viewBox(3500,95,1415,505))"
+            src="/images/logo-lab.svg"
             alt=""
             width={1415}
             height={505}
