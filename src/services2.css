@@ -1,0 +1,283 @@
+/* The page at /services2: one line runs down the page and becomes a drawing for every
+   service. It is a normal page with finished drawings; where the site may move, the
+   last block hides them until the line arrives (components/line/drawLine.ts). */
+.l-page {
+  --l-0: #ff5a5f;
+  --l-1: #ff9a3d;
+  --l-2: #ffd83d;
+  --l-3: #5fdc82;
+  --l-4: #4fc0ff;
+  --l-5: #ab7dff;
+  --side: max(1.75rem, calc((100vw - 77rem) / 2));
+  position: relative;
+  /* Nothing sticks out at the sides, but the last line may run into the footer. */
+  overflow-x: clip;
+  background: var(--background);
+}
+/* Deep enough to be seen on white. */
+.light .l-page {
+  --l-0: #ee3b45;
+  --l-1: #dd660a;
+  --l-2: #b38300;
+  --l-3: #178f43;
+  --l-4: #0f7ec8;
+  --l-5: #8a4df0;
+}
+.l-page :is(h1, h2) {
+  font: 400 clamp(2.9rem, 5.6vw, 5.6rem) / 0.98 var(--font-display);
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+.l-page a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.l-top {
+  position: relative;
+  padding: clamp(8.5rem, 22svh, 14rem) var(--side) 42svh;
+}
+.l-top h1 {
+  max-width: 9.5ch;
+  font-size: clamp(3.9rem, 11vw, 11rem);
+  line-height: 0.92;
+}
+.l-start {
+  display: block;
+  width: 0;
+  margin-top: clamp(1.75rem, 3vw, 3rem);
+}
+.l-top p {
+  max-width: 24ch;
+  margin-top: clamp(2.5rem, 4.5vw, 5rem);
+  font-size: clamp(1.15rem, 1.6vw, 1.5rem);
+  line-height: 1.4;
+}
+
+.l-list > li {
+  display: grid;
+  gap: 7rem;
+  padding: 0 var(--side) 9rem;
+}
+.l-drawing {
+  position: relative;
+  color: var(--colour);
+}
+.l-list .l-drawing {
+  width: min(100%, 60svh);
+  min-width: min(100%, 20rem);
+  margin-inline: auto;
+  aspect-ratio: 1;
+}
+.l-drawing > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.l-half,
+.l-detail {
+  stroke: currentColor;
+}
+.l-half,
+.l-detail,
+.l-join path {
+  fill: none;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.l-window {
+  position: absolute;
+  inset: 0;
+}
+.l-window > div {
+  position: absolute;
+  overflow: hidden;
+}
+.l-window img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.l-text {
+  position: relative;
+  z-index: 1;
+}
+.l-lead {
+  margin-top: 1rem;
+  font: 400 clamp(1.4rem, 2vw, 1.9rem) / 1.2 var(--font-display);
+  letter-spacing: -0.03em;
+  color: var(--colour);
+}
+.l-text p:not(.l-lead) {
+  max-width: 38ch;
+  margin-top: 1rem;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+.l-text ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  max-width: 32rem;
+  margin-block: 1.75rem 1rem;
+}
+.l-text ul li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 500;
+}
+.l-text ul li::before {
+  content: "";
+  width: 0.9rem;
+  aspect-ratio: 1;
+  background: var(--colour);
+  mask: url("/images/symbol.svg") center / 200% no-repeat;
+}
+.l-text a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+.l-steps {
+  padding: 2rem var(--side) 7rem;
+}
+.l-steps ol {
+  display: grid;
+  gap: 2rem;
+  margin-top: 3rem;
+}
+.l-steps h3 {
+  font: 400 1.9rem/1.1 var(--font-display);
+  letter-spacing: -0.035em;
+}
+.l-steps p {
+  max-width: 30ch;
+  margin-top: 0.6rem;
+  line-height: 1.55;
+  color: var(--muted-foreground);
+}
+
+.l-still {
+  display: grid;
+  gap: clamp(5rem, 14svh, 8rem);
+  align-content: center;
+  justify-items: center;
+  padding: 0 var(--side) 10rem;
+  text-align: center;
+}
+.l-end h2 {
+  max-width: 11ch;
+}
+.l-ring {
+  --colour: var(--l-5);
+  display: grid;
+  place-items: center;
+  width: min(100%, 30rem);
+  aspect-ratio: 400 / 120;
+}
+.l-ring a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  font: 400 clamp(1.4rem, 2.4vw, 2rem) / 1 var(--font-display);
+  letter-spacing: -0.03em;
+  color: var(--foreground);
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+.l-ring a:hover {
+  background: var(--colour);
+  color: #07070c;
+}
+.l-join,
+.l-pen {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .l-list > li {
+    grid-template-columns: 1.15fr 1fr;
+    gap: 6vw;
+    align-items: center;
+    padding-bottom: 30svh;
+  }
+  .l-list > li:nth-child(even) {
+    grid-template-columns: 1fr 1.15fr;
+  }
+  .l-list > li:nth-child(even) .l-drawing {
+    order: 1;
+  }
+  .l-list .l-drawing {
+    width: min(100%, 76svh);
+  }
+  .l-steps ol {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+@media (min-height: 480px) {
+  :where(html[data-motion]) {
+    .l-end {
+      height: 160svh;
+    }
+    .l-still {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      padding-block: 3rem 0;
+    }
+    .l-join {
+      position: absolute;
+      left: 0;
+      display: block;
+      width: 100%;
+      overflow: visible;
+      pointer-events: none;
+    }
+    .l-join:not([style]) {
+      visibility: hidden;
+    }
+    .l-pen {
+      position: absolute;
+      z-index: 2;
+      top: 0;
+      left: 0;
+      display: block;
+      width: clamp(2rem, 3.2vw, 3.2rem);
+      pointer-events: none;
+      will-change: transform;
+    }
+    .l-pen:not([style]) {
+      visibility: hidden;
+    }
+    .l-half:not([style]) {
+      visibility: hidden;
+    }
+    .l-window img:not([style]) {
+      visibility: hidden;
+    }
+    .l-detail {
+      transition: opacity 0.4s;
+    }
+    /* The space in the logo stays empty until the star lands in it. */
+    .f-root[data-wait] .f-world {
+      visibility: hidden;
+    }
+  }
+}

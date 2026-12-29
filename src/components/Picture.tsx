@@ -6,10 +6,12 @@ type Props = {
   sizes: string;
   alt?: string;
   className?: string;
+  /** Load at once, not only when it comes near the screen. */
+  eager?: boolean;
 };
 
 /** A photo that loads the small or the large file, depending on the screen. */
-export function Picture({ name, widths, sizes, alt = "", className }: Props) {
+export function Picture({ name, widths, sizes, alt = "", className, eager }: Props) {
   return (
     <img
       className={className}
@@ -17,7 +19,7 @@ export function Picture({ name, widths, sizes, alt = "", className }: Props) {
       srcSet={`/images/${name}-s.webp ${widths[0]}w, /images/${name}.webp ${widths[1]}w`}
       sizes={sizes}
       alt={alt}
-      loading="lazy"
+      loading={eager ? "eager" : "lazy"}
       decoding="async"
       draggable={false}
     />
