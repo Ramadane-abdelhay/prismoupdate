@@ -719,9 +719,32 @@
           transform 0.4s var(--ease-cinematic),
           opacity 0.3s;
       }
+      /* The chapter you are in: the dot becomes the logo star. */
+      .j-rail button::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        width: 20px;
+        height: 20px;
+        background: var(--foreground);
+        mask: url("/images/symbol.svg") center / 200% no-repeat;
+        opacity: 0;
+        transform: scale(0.2) rotate(-90deg);
+        transition:
+          transform 0.5s var(--ease-cinematic),
+          opacity 0.25s;
+      }
+      .j-rail button[aria-current] {
+        filter: drop-shadow(0 0 1px var(--background)) drop-shadow(0 0 1px var(--background));
+      }
       .j-rail button[aria-current]::before {
-        transform: scaleY(3.6);
+        transform: scale(0);
+        opacity: 0;
+      }
+      .j-rail button[aria-current]::after {
         opacity: 1;
+        transform: none;
       }
       .j-rail span {
         position: absolute;

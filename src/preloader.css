@@ -1,0 +1,106 @@
+/* A ray of white light reaches the star, runs around it as colours, and the
+   star opens onto the page. Preloader.tsx does the opening. */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--background);
+  transition: opacity 0.6s;
+}
+.preloader-mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 10.5rem;
+  height: 10.5rem;
+}
+.preloader-mark svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  transform: rotate(-90deg);
+}
+.preloader circle {
+  fill: none;
+  stroke: color-mix(in srgb, var(--foreground) 14%, transparent);
+  stroke-width: 1;
+}
+.preloader .preloader-ring {
+  stroke: url("#preloader-colours");
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+}
+.preloader-symbol {
+  width: 5rem;
+  color: var(--foreground);
+}
+/* The ray stops at the star. */
+.preloader-ray {
+  position: absolute;
+  top: 50%;
+  right: calc(50% + 2rem);
+  width: 50vw;
+  height: 3px;
+  margin-top: -1.5px;
+  background: linear-gradient(90deg, transparent, var(--foreground));
+  transform-origin: right;
+}
+.preloader-leaving {
+  pointer-events: none;
+}
+.preloader-leaving > * {
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+:where(html:not([data-motion])) .preloader-leaving {
+  opacity: 0;
+}
+:where(html[data-motion]) {
+  .preloader-ray {
+    animation: preloader-ray 0.9s cubic-bezier(0.5, 0, 0.3, 1) both;
+  }
+  .preloader-symbol {
+    animation: preloader-star 1.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .preloader .preloader-ring {
+    animation: preloader-ring 0.95s 0.38s cubic-bezier(0.5, 0, 0.2, 1) both;
+  }
+}
+@keyframes preloader-ray {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  45% {
+    clip-path: inset(0);
+  }
+  100% {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+@keyframes preloader-star {
+  0%,
+  28% {
+    opacity: 0.28;
+    transform: scale(0.8) rotate(-45deg);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes preloader-ring {
+  from {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

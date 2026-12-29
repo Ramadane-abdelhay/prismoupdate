@@ -1,10 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import { Fragment, useEffect, useRef, useState } from "react";
-import { LensPhoto } from "../components/about/LensPhoto";
+import { Fragment, useEffect, useRef } from "react";
 import { startAboutScroll } from "../components/about/aboutScroll";
-import { Reveal } from "../components/Reveal";
-import { getProject } from "../lib/projects";
+import { Picture } from "../components/Picture";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -25,102 +23,50 @@ export const Route = createFileRoute("/about")({
   component: About,
 });
 
-const label = "text-xs uppercase tracking-[0.4em] text-muted-foreground";
-
-const views = [
-  {
-    name: "Yallahsurf Vibe",
-    image: "yallah",
-    alt: "Framed Yallahsurf Vibe posters and a wooden surfboard on a green wall",
-  },
-  {
-    name: "Orea",
-    image: "orea",
-    alt: "A hand holding an Orea perfume bottle in front of the setting sun",
-  },
-  {
-    name: "Layers",
-    image: "layers",
-    alt: "The Layers Coffee Shop logo woven into a red patterned rug",
-  },
-];
-
 const speech = [
   "Prismo is the name I gave to the way I see.",
   "I'm Hamza Elmanssouri, the creative mind behind Prismo Lab.",
-  "For me, Prismo is a philosophy: a way of looking beyond the surface of an idea to find its feeling, its story, and the world it could become.",
 ];
 
-const steps = [
+// Photos by Hamza, from @fleengs_.
+const photos: { image: string; widths: [number, number]; ratio: string; alt: string }[] = [
   {
-    title: "Find the spark",
-    body: "Every project begins with the small, quiet part of the idea that already carries emotion.",
+    image: "rider",
+    widths: [900, 1600],
+    ratio: "4 / 3",
+    alt: "A man in white desert clothes holding an orange surfboard",
   },
   {
-    title: "Build the atmosphere",
-    body: "Color, rhythm, image, texture, and type are shaped until the idea starts to feel like a world.",
+    image: "boy",
+    widths: [600, 900],
+    ratio: "4 / 5",
+    alt: "A boy with a skateboard, seen from behind in an archway",
+  },
+  { image: "wave", widths: [760, 1200], ratio: "3 / 2", alt: "A surfer turning on a wave" },
+  {
+    image: "desert",
+    widths: [600, 900],
+    ratio: "4 / 5",
+    alt: "A purple sky, a camel at sunset, and camels crossing a dune",
   },
   {
-    title: "Make it live",
-    body: "The identity is prepared to move across social content, campaigns, websites, packaging, and real moments.",
+    image: "window",
+    widths: [760, 1200],
+    ratio: "16 / 9",
+    alt: "A Moroccan flag hanging from a blue window",
   },
 ];
 
-const spectrum = [
-  { word: "Identity", slug: "project-1", image: "erene-1", color: "#6fd7ff" },
-  { word: "Story", slug: "maghrebwaves", image: "maghreb-1", color: "#91f27c" },
-  { word: "Emotion", slug: "orea-coastal-parfum", image: "orea-1", color: "#ffe66b" },
-  { word: "Atmosphere", slug: "layers-coffe-shop", image: "layers-1", color: "#ff8fc6" },
-  { word: "Presence", slug: "project-2", image: "yallah-1", color: "#b39bff" },
-].flatMap((band) => {
-  const project = getProject(band.slug);
-  return project ? [{ ...band, project }] : [];
-});
-
-function Spectrum() {
-  const [open, setOpen] = useState(0);
-  return (
-    <div className="a-bands">
-      {spectrum.map(({ word, slug, image, color, project }, i) => (
-        <div
-          key={word}
-          className="a-band"
-          data-open={i === open || undefined}
-          style={{ backgroundColor: color }}
-        >
-          <h3>
-            <button
-              type="button"
-              aria-expanded={i === open}
-              aria-controls={`band-${i}`}
-              onClick={() => setOpen(i)}
-            >
-              {word}
-            </button>
-          </h3>
-          <div id={`band-${i}`} className="a-band-more" inert={i !== open}>
-            <div>
-              <img
-                src={`/images/story/${image}.webp`}
-                alt=""
-                width={640}
-                height={800}
-                loading="lazy"
-              />
-              <div className="a-band-text">
-                <p>{project.title}</p>
-                <p>{project.intro}</p>
-                <Link to="/projects/$slug" params={{ slug }}>
-                  See the project <ArrowUpRight size={18} aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
+const marks = [
+  ["layers-coffe-shop", "Layers Coffee Shop"],
+  ["samba-surf-shop", "Samba Surf Shop"],
+  ["surfeye", "Surfeye"],
+  ["tafoukt-surf-house", "Tafoukt Surf House"],
+  ["surfun", "Surfun"],
+  ["orea-coastal-parfum", "Orea Coastal Parfum"],
+  ["yacin-pet", "Yacin Pet"],
+  ["kite-fly-maroc", "Kite Fly Maroc"],
+];
 
 function About() {
   const root = useRef<HTMLDivElement>(null);
@@ -147,10 +93,7 @@ function About() {
               height={640}
             />
             <p className="a-caption">
-              <span>
-                Hamza Elmanssouri, the eye behind Prismo Lab, shaping ideas into identity, story,
-                and atmosphere.
-              </span>
+              <span>One person, with an eye for moments and a hand for brands.</span>
             </p>
           </div>
           <p className="a-cue" aria-hidden="true">
@@ -160,21 +103,8 @@ function About() {
         </div>
       </section>
 
-      {/* 2. The lens */}
-      <section className="a-wrap a-look">
-        <Reveal>
-          <h2 className="a-heading">
-            <span className="a-plain">This is what you see.</span>{" "}
-            <span className="text-prism">This is what Prismo sees.</span>
-          </h2>
-          <p className="a-hint">Move the star across the photo.</p>
-        </Reveal>
-        <LensPhoto views={views} />
-      </section>
-
-      {/* 3. The way I see */}
+      {/* 2. Who I am */}
       <section className="a-wrap a-say">
-        <p className={label}>The way I see</p>
         <div className="a-speech">
           {speech.map((line) => (
             <p key={line}>
@@ -186,59 +116,109 @@ function About() {
             </p>
           ))}
         </div>
-        <Reveal className="a-vow">
-          <p>Prismo is the vision.</p>
-          <p>The Lab is where that vision takes form.</p>
-        </Reveal>
       </section>
 
-      {/* 4. The method: spark, atmosphere, finished piece */}
-      <section className="a-method">
-        <div className="a-method-stage">
-          <h2 className="a-heading">The work is quiet first, then it expands.</h2>
-          <div className="a-visual" aria-hidden="true">
-            <div className="a-glow" />
-            <div className="a-form">
-              <div className="a-air" />
-              <img
-                className="a-piece"
-                src="/images/story/yallah-1.webp"
-                alt=""
-                width={640}
-                height={800}
-                loading="lazy"
-              />
-            </div>
+      {/* 3. The eye: his photos */}
+      <section className="a-look">
+        <div className="a-look-stage">
+          <div className="a-gaze">
+            <Picture
+              name="about/eye"
+              widths={[720, 1081]}
+              sizes="(max-width: 899px) 100vw, 45vw"
+              alt="A woman looking at the light, seen through an opening shaped like an eye"
+            />
           </div>
-          <ol className="a-steps">
-            {steps.map((step) => (
-              <li key={step.title} className="a-step">
-                <h3>{step.title}</h3>
-                <p>{step.body}</p>
+          <ul className="a-track">
+            {photos.map(({ image, widths, ratio, alt }) => (
+              <li key={image} style={{ aspectRatio: ratio }}>
+                <Picture name={`about/${image}`} widths={widths} sizes="80vh" alt={alt} />
               </li>
             ))}
-          </ol>
+          </ul>
+          <h2 className="a-heading">First, I look.</h2>
         </div>
       </section>
 
-      {/* 5. The spectrum */}
-      <section className="a-wrap a-spectrum">
-        <Reveal>
-          <h2 className="a-heading">One idea, many layers.</h2>
-          <p className="a-hint">Open a colour to see it in a real project.</p>
-        </Reveal>
-        <Spectrum />
+      {/* 4. One photo comes to rest, then the hand: his logos */}
+      <section className="a-still">
+        <div className="a-still-stage">
+          <div className="a-photo">
+            {[0, 1, 2, 3].map((n) => (
+              <div key={n} className="a-ghost">
+                <Picture
+                  name="about/pause"
+                  widths={[900, 1440]}
+                  sizes="(max-aspect-ratio: 1) 100vh, 100vw"
+                  alt={n ? "" : "A man in a hat dancing on one leg in front of the setting sun"}
+                />
+              </div>
+            ))}
+            <h2 className="a-heading a-pause">The pause between moments.</h2>
+          </div>
+          <div className="a-hand">
+            <ul className="a-marks">
+              {marks.map(([slug, name]) => (
+                <li key={slug}>
+                  <img src={`/images/about/logos/${slug}.webp`} alt={name} loading="lazy" />
+                </li>
+              ))}
+            </ul>
+            <div className="a-shape">
+              <h2 className="a-heading">Then, I give it a shape.</h2>
+              <Link to="/projects">See the projects</Link>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <section className="a-wrap a-end">
-        <Reveal>
-          <h2>
-            Some ideas appear as light. <span className="text-prism">Prismo expands them.</span>
-          </h2>
-          <Link to="/contact" className="j-button j-button-solid">
-            Start your vision <ArrowUpRight size={16} aria-hidden="true" />
+      {/* 5. One person, two sides */}
+      <section className="a-sides">
+        <a
+          className="a-side"
+          href="https://www.instagram.com/fleengs_/"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <Picture
+            name="about/eye"
+            widths={[720, 1081]}
+            sizes="(max-width: 699px) 100vw, 50vw"
+            alt=""
+          />
+          <span>
+            <strong>The eye</strong>
+            fleengs_ on Instagram <ArrowUpRight size={18} aria-hidden="true" />
+          </span>
+        </a>
+        <a
+          className="a-side"
+          href="https://www.instagram.com/prismo.lab/"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <img src="/images/about/hand.webp" alt="" loading="lazy" />
+          <span>
+            <strong>The hand</strong>
+            prismo.lab on Instagram <ArrowUpRight size={18} aria-hidden="true" />
+          </span>
+        </a>
+      </section>
+
+      {/* 6. The end */}
+      <section className="a-end">
+        <Picture
+          name="about/dusk"
+          widths={[900, 1440]}
+          sizes="(max-aspect-ratio: 3/4) 75vh, 100vw"
+          alt="A surfer standing on the rocks at dusk with a board on their head"
+        />
+        <div>
+          <h2 className="a-heading">What do you want people to feel?</h2>
+          <Link to="/contact">
+            Tell me <ArrowUpRight size={18} aria-hidden="true" />
           </Link>
-        </Reveal>
+        </div>
       </section>
     </div>
   );

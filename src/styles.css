@@ -7,6 +7,7 @@
 @import "./contact.css";
 @import "./about.css";
 @import "./motion.css";
+@import "./preloader.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -291,27 +292,6 @@ html.light {
   .light .theme-project-radial {
     background: radial-gradient(ellipse at top, rgb(2 6 23 / 0.055), transparent 58%) !important;
   }
-  .preloader {
-    transition: opacity 620ms ease, transform 620ms var(--ease-cinematic);
-  }
-  .preloader-leaving {
-    opacity: 0;
-    transform: scale(1.02);
-    pointer-events: none;
-  }
-  .preloader-ring {
-    padding: 1px;
-    background: conic-gradient(from 0deg, transparent 0 18%, rgb(255 255 255 / 0.9), rgb(111 215 255 / 0.72), rgb(255 79 175 / 0.74), transparent 72% 100%);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    animation: spin-slow 2.6s linear infinite;
-  }
-  .preloader-symbol {
-    filter: brightness(0) invert(1) drop-shadow(0 0 18px rgb(255 255 255 / 0.55));
-    animation: preloader-symbol 1.35s ease-in-out infinite;
-  }
   .theme-transition {
     pointer-events: none;
     animation: theme-overlay-fade 980ms ease both;
@@ -320,12 +300,8 @@ html.light {
     filter: brightness(0) invert(1) drop-shadow(0 0 24px rgb(255 255 255 / 0.68));
     animation: theme-symbol-wipe 980ms var(--ease-cinematic) both;
   }
-  .light .preloader-symbol,
   .light .theme-transition-symbol {
     filter: brightness(0) saturate(1) drop-shadow(0 0 18px rgb(2 6 23 / 0.25));
-  }
-  .light .preloader-ring {
-    background: conic-gradient(from 0deg, transparent 0 18%, rgb(2 6 23 / 0.76), rgb(111 215 255 / 0.52), rgb(255 79 175 / 0.46), transparent 72% 100%);
   }
   .light .bg-white\/5,
   .light .bg-white\/10,
@@ -378,10 +354,6 @@ html.light {
   @keyframes pulse-glow {
     0%,100% { opacity: 0.6; transform: scale(1); }
     50% { opacity: 1; transform: scale(1.05); }
-  }
-  @keyframes preloader-symbol {
-    0%,100% { opacity: 0.78; transform: scale(0.92) rotate(-6deg); }
-    50% { opacity: 1; transform: scale(1.08) rotate(6deg); }
   }
   @keyframes theme-overlay-fade {
     0% { opacity: 0; }
