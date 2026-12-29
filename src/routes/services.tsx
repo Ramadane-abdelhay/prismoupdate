@@ -1,13 +1,19 @@
-import { Starfield } from "../components/Starfield";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, Compass, MonitorPlay, Package, Share2, Sparkles, Type } from "lucide-react";
-import { Reveal } from "../components/Reveal";
+import { ArrowUpRight } from "lucide-react";
+import { useEffect, useRef, type CSSProperties } from "react";
+import { Picture } from "../components/Picture";
+import { LAST, startPrism, stopOf } from "../components/services/prism";
+import { getProject } from "../lib/projects";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
       { title: "Services | Prismo Lab" },
-      { name: "description", content: "Brand identity, art direction, social content, digital experiences, packaging, and visual worlds by Prismo Lab." },
+      {
+        name: "description",
+        content:
+          "Brand identity, art direction, social content, digital experiences, packaging, and visual worlds by Prismo Lab.",
+      },
       { property: "og:title", content: "Services | Prismo Lab" },
       { property: "og:description", content: "What Prismo creates." },
     ],
@@ -15,177 +21,134 @@ export const Route = createFileRoute("/services")({
   component: Services,
 });
 
+// Pictures: /images/services/<id>, each from the project named in "from".
 const services = [
   {
-    i: Type,
-    t: "Brand Identity",
-    d: "Logo design, wordmarks, symbols, color palettes, typography, and full visual systems.",
-    tag: "Identity systems",
+    id: "identity",
+    title: "Brand identity",
+    body: "Logo design, wordmarks, symbols, color palettes, typography, and full visual systems.",
+    from: "layers-coffe-shop",
+    colour: "#ff5a5f",
   },
   {
-    i: Compass,
-    t: "Art Direction",
-    d: "Moodboards, creative concepts, campaign ideas, visual storytelling, and brand atmosphere.",
-    tag: "Creative direction",
+    id: "direction",
+    title: "Art direction",
+    body: "Moodboards, creative concepts, campaign ideas, visual storytelling, and brand atmosphere.",
+    from: "flexura-yoga-club",
+    colour: "#ff9f45",
   },
   {
-    i: Share2,
-    t: "Social Media Design",
-    d: "Instagram posts, stories, Pinterest pins, launch visuals, carousels, and content systems.",
-    tag: "Content rhythm",
+    id: "social",
+    title: "Social media",
+    body: "Instagram posts, stories, Pinterest pins, launch visuals, carousels, and content systems.",
+    from: "yacin-pet",
+    colour: "#ffe066",
   },
   {
-    i: Sparkles,
-    t: "Visual Worlds",
-    d: "Characters, textures, scenes, brand universes, and creative concepts with a strong identity.",
-    tag: "World building",
+    id: "digital",
+    title: "Digital experience",
+    body: "Website direction, landing page copy, visual layout, and online brand presentation.",
+    from: "project-1",
+    colour: "#7be495",
   },
   {
-    i: MonitorPlay,
-    t: "Digital Experience",
-    d: "Website direction, landing page copy, visual layout, and online brand presentation.",
-    tag: "Online presence",
+    id: "packaging",
+    title: "Packaging",
+    body: "Bottle concepts, packaging direction, product visuals, mockups, and commercial presentation.",
+    from: "orea-coastal-parfum",
+    colour: "#5cc8ff",
   },
   {
-    i: Package,
-    t: "Packaging & Product Concepts",
-    d: "Bottle concepts, packaging direction, product visuals, mockups, and commercial presentation.",
-    tag: "Product stories",
+    id: "world",
+    title: "Visual worlds",
+    body: "Characters, textures, scenes, brand universes, and creative concepts with a strong identity.",
+    from: "project-2",
+    colour: "#b388ff",
   },
 ];
 
-const process = [
-  { n: "01", t: "Spark", d: "Define the idea, emotion, audience, and visual direction." },
-  { n: "02", t: "Spectrum", d: "Explore references, symbols, color, typography, and mood." },
-  { n: "03", t: "Shape", d: "Build the identity pieces, systems, visuals, and applications." },
-  { n: "04", t: "World", d: "Prepare the brand to live across platforms, products, and campaigns." },
+const steps = [
+  { title: "Spark", body: "Define the idea, emotion, audience, and visual direction." },
+  { title: "Spectrum", body: "Explore references, symbols, color, typography, and mood." },
+  { title: "Shape", body: "Build the identity pieces, systems, visuals, and applications." },
+  { title: "World", body: "Prepare the brand to live across platforms, products, and campaigns." },
 ];
 
 function Services() {
+  const root = useRef<HTMLDivElement>(null);
+  useEffect(() => startPrism(root.current!), []);
+
+  const goTo = (service: number) => {
+    const section = root.current!.querySelector<HTMLElement>(".p-prism")!;
+    const top = section.getBoundingClientRect().top + window.scrollY;
+    const run = section.offsetHeight - window.innerHeight;
+    window.scrollTo({ top: top + (stopOf(service) / LAST) * run, behavior: "smooth" });
+  };
+
   return (
-    <>
-      <section className="relative min-h-[86vh] overflow-hidden px-6 pt-40 pb-24">
-        <div className="absolute inset-0 bg-aurora opacity-55" />
-        <Starfield count={80} />
-        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-background to-transparent" />
-
-        <div className="relative mx-auto grid max-w-7xl gap-12 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-8">
-            <p className="text-xs uppercase tracking-[0.4em] text-muted-foreground">Services</p>
-            <Reveal as="h1" className="mt-6 font-display text-[16vw] leading-[0.84] tracking-tighter md:text-[9rem] lg:text-[10rem]">
-              What Prismo<br />
-              <span className="inline-block pr-5 italic font-light text-prism">creates.</span>
-            </Reveal>
+    <div ref={root} className="services">
+      <section className="p-prism">
+        <div className="p-stage">
+          <span className="p-light" aria-hidden="true" />
+          <div className="p-words p-first">
+            <h1>One idea goes in.</h1>
+            <p>Scroll to see what comes out.</p>
+          </div>
+          <div className="p-words p-six">
+            <h2>Six ways to shape the light.</h2>
+            <p>Pick a colour, or keep scrolling.</p>
           </div>
 
-          <Reveal delay={0.12} className="space-y-6 text-lg leading-relaxed text-foreground/80 lg:col-span-4">
-            <p>
-              Each service connects back to one clear goal: a brand that feels consistent, memorable, and ready to live everywhere.
-            </p>
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-3 rounded-full bg-foreground px-6 py-3 text-xs uppercase tracking-[0.25em] text-background transition hover:shadow-prism"
-            >
-              Start Your Vision <ArrowUpRight size={15} />
+          <ul className="p-list">
+            {services.map(({ id, title, body, from, colour }, i) => (
+              <li key={id} style={{ "--colour": colour } as CSSProperties}>
+                <div className="p-beam">
+                  <Picture
+                    className="p-photo"
+                    name={`services/${id}`}
+                    widths={[720, 1300]}
+                    sizes="(max-width: 899px) 60vw, 60vw"
+                    alt=""
+                  />
+                  <button type="button" className="p-label" onClick={() => goTo(i)}>
+                    {title}
+                  </button>
+                </div>
+                <div className="p-words">
+                  <h2>{title}</h2>
+                  <p>{body}</p>
+                  <Link to="/projects/$slug" params={{ slug: from }}>
+                    Made for {getProject(from)?.title}
+                  </Link>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <div className="p-words p-all">
+            <h2>Choose one, or take the whole spectrum.</h2>
+            <Link to="/contact" className="p-button">
+              Start your vision <ArrowUpRight size={16} aria-hidden />
             </Link>
-          </Reveal>
+          </div>
+          <span className="star-mask p-star" aria-hidden="true" />
         </div>
       </section>
 
-      <section className="px-6 py-20">
-        <div className="mx-auto grid max-w-7xl gap-4 md:grid-cols-3">
-          {["Brand systems", "Visual campaigns", "Digital presence"].map((item, index) => (
-            <Reveal key={item} delay={index * 0.06}>
-              <div className="glass studio-item">
-                <p className="text-xs uppercase tracking-[0.35em] text-muted-foreground">0{index + 1}</p>
-                <h2 className="mt-10 font-display text-3xl tracking-tight">{item}</h2>
-                <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-                  Built to feel consistent, emotional, and ready to move across every surface.
-                </p>
-              </div>
-            </Reveal>
+      <section className="v-steps">
+        <h2>From spark to system.</h2>
+        <ol>
+          {steps.map(({ title, body }) => (
+            <li key={title}>
+              <h3>{title}</h3>
+              <p>{body}</p>
+            </li>
           ))}
-        </div>
+        </ol>
+        <Link to="/contact" className="j-button j-button-solid">
+          Start a project <ArrowUpRight size={16} aria-hidden />
+        </Link>
       </section>
-
-      <section className="px-6 py-24">
-        <div className="mx-auto max-w-7xl">
-          <Reveal className="mb-14 flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <p className="text-xs uppercase tracking-[0.4em] text-muted-foreground">Capabilities</p>
-              <h2 className="mt-5 font-display text-4xl leading-[1] tracking-tight md:text-6xl">
-                Six ways to shape the light.
-              </h2>
-            </div>
-            <p className="max-w-md leading-relaxed text-muted-foreground">
-              Choose one focused service or combine them into a complete identity system.
-            </p>
-          </Reveal>
-
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {services.map((s, i) => (
-              <Reveal key={s.t} delay={(i % 3) * 0.05}>
-                <div className="glass studio-item">
-                  <div className="flex items-start justify-between gap-6">
-                    <s.i className="text-foreground" size={30} />
-                    <span className="text-xs uppercase tracking-[0.3em] text-muted-foreground">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                  </div>
-                  <div className="mt-10">
-                    <p className="mb-4 text-[10px] uppercase tracking-[0.3em] text-muted-foreground">{s.tag}</p>
-                    <h3 className="font-display text-3xl tracking-tight">{s.t}</h3>
-                    <p className="mt-4 text-base leading-relaxed text-muted-foreground">{s.d}</p>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="relative overflow-hidden border-y border-white/5 px-6 py-28">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.06),transparent_60%)]" />
-        <div className="relative mx-auto grid max-w-7xl gap-14 lg:grid-cols-12">
-          <Reveal className="lg:col-span-5">
-            <p className="text-xs uppercase tracking-[0.4em] text-muted-foreground">Collaboration</p>
-            <h2 className="mt-5 font-display text-4xl leading-[1] tracking-tight md:text-6xl">
-              From spark to system.
-            </h2>
-          </Reveal>
-
-          <div className="lg:col-span-7">
-            {process.map((step, index) => (
-              <Reveal key={step.t} delay={index * 0.06}>
-                <div className="grid gap-5 border-t border-white/10 py-7 sm:grid-cols-12 sm:items-start">
-                  <span className="font-display text-2xl text-muted-foreground sm:col-span-2">{step.n}</span>
-                  <h3 className="font-display text-3xl sm:col-span-4">{step.t}</h3>
-                  <p className="leading-relaxed text-muted-foreground sm:col-span-6">{step.d}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="px-6 py-32">
-        <div className="mx-auto max-w-5xl text-center">
-          <Reveal>
-            <p className="text-xs uppercase tracking-[0.4em] text-muted-foreground">Start</p>
-            <h2 className="mt-6 font-display text-5xl leading-[0.95] tracking-tighter md:text-8xl">
-              Bring the spark.
-              <br />
-              <span className="text-prism">Prismo shapes the vision.</span>
-            </h2>
-            <Link
-              to="/contact"
-              className="mt-12 inline-flex items-center gap-3 rounded-full border border-white/15 px-8 py-4 text-sm uppercase tracking-[0.25em] transition hover:bg-white/5 hover:shadow-prism"
-            >
-              Start a Project <ArrowUpRight size={16} />
-            </Link>
-          </Reveal>
-        </div>
-      </section>
-    </>
+    </div>
   );
 }

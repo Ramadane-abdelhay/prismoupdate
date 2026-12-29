@@ -1,0 +1,297 @@
+/* Services page: one white light meets the star and leaves as six colours, one for
+   each service. As a normal page this is a title and six pictures with their text;
+   the last block pins the prism (components/services/prism.ts). */
+.services {
+  --side: max(1.5rem, calc((100vw - 77rem) / 2));
+  position: relative;
+  background: var(--background);
+}
+.services :is(h1, h2) {
+  font: 400 clamp(2.5rem, 5.2vw, 5rem) / 1 var(--font-display);
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.services :is(a, button):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.p-stage {
+  padding: 9rem var(--side) 5rem;
+}
+.p-words p {
+  max-width: 34ch;
+  margin-top: 1rem;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--foreground) 82%, transparent);
+}
+.p-words a:not(.p-button) {
+  display: inline-block;
+  padding-block: 0.75rem;
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+.p-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  margin-top: 1.75rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: 99px;
+  background: var(--foreground);
+  color: var(--background);
+}
+.p-six {
+  margin-top: 0.75rem;
+}
+.p-first p,
+.p-six p,
+.p-light,
+.p-label,
+.p-star {
+  display: none;
+}
+.p-list {
+  display: grid;
+  gap: 3rem 1.5rem;
+  margin-block: 3rem 4rem;
+}
+.p-list h2 {
+  margin-top: 1.25rem;
+  font-size: 2rem;
+}
+.p-beam {
+  overflow: hidden;
+  border-top: 0.5rem solid var(--colour);
+}
+.p-photo {
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+}
+@media (min-width: 700px) {
+  .p-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.v-steps {
+  padding: clamp(6rem, 16vh, 10rem) var(--side) clamp(7rem, 20vh, 12rem);
+}
+.v-steps ol {
+  display: grid;
+  gap: 2rem;
+  margin-block: clamp(2.5rem, 7vh, 4.5rem);
+}
+.v-steps li {
+  padding-top: 1.25rem;
+  border-top: 1px solid color-mix(in srgb, var(--foreground) 24%, transparent);
+}
+.v-steps h3 {
+  font: 400 1.7rem/1.1 var(--font-display);
+  letter-spacing: -0.03em;
+}
+.v-steps p {
+  max-width: 32ch;
+  margin-top: 0.75rem;
+  line-height: 1.55;
+  color: var(--muted-foreground);
+}
+@media (min-width: 900px) {
+  .v-steps ol {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+@media (min-height: 480px) {
+  :where(html[data-motion]) {
+    .p-prism {
+      height: 900svh;
+    }
+    .p-stage {
+      --x: 40vw;
+      --y: 50svh;
+      --star: min(11vw, 20svh);
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      padding: 0;
+      overflow: hidden;
+      overflow: clip;
+    }
+    .p-light {
+      position: absolute;
+      top: calc(var(--y) - 0.35rem);
+      left: 0;
+      display: block;
+      width: var(--x);
+      height: 0.7rem;
+      background: linear-gradient(90deg, transparent, var(--foreground) 70%);
+      box-shadow: 0 0 2.5rem 0.4rem color-mix(in srgb, var(--foreground) 22%, transparent);
+      transform-origin: 0 50%;
+      animation: p-arrive 1s 0.2s cubic-bezier(0.7, 0, 0.3, 1) both;
+    }
+    .p-star {
+      position: absolute;
+      z-index: 3;
+      top: calc(var(--y) - var(--star) / 2);
+      left: calc(var(--x) - var(--star) / 2);
+      display: block;
+      width: var(--star);
+    }
+    body:has(.preloader:not(.preloader-leaving)) .p-light {
+      animation-play-state: paused;
+    }
+
+    .p-list {
+      display: block;
+      margin: 0;
+    }
+    .p-beam {
+      position: absolute;
+      inset: 0;
+      border: 0;
+      background: radial-gradient(
+        circle at var(--x) var(--y),
+        #fff 4%,
+        var(--colour) 26vmax,
+        color-mix(in srgb, var(--colour) 60%, var(--background)) 90vmax
+      );
+      will-change: clip-path;
+    }
+    .p-beam:not([style]) {
+      visibility: hidden;
+    }
+    .p-photo {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 48vw;
+      height: 100%;
+      max-width: none;
+      aspect-ratio: auto;
+      opacity: 0;
+      /* The colour of the beam turns into the picture. */
+      mask-image: linear-gradient(90deg, transparent, #000 18%);
+    }
+    .p-label {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: block;
+      padding: 0.6rem 1rem;
+      font: 500 clamp(1.15rem, 2vw, 1.9rem) / 1 var(--font-display);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      color: #07070c;
+      cursor: pointer;
+      transform-origin: 0 0;
+    }
+
+    .p-words {
+      position: absolute;
+      z-index: 2;
+      top: calc(var(--y) + var(--star) / 2 + 0.5rem);
+      left: min(var(--side), 6vw);
+      width: calc(var(--x) - min(var(--side), 6vw) - 1rem);
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(1.25rem);
+      transition:
+        opacity 0.3s,
+        transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s 0.3s;
+    }
+    .p-words[data-on] {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+      transition-delay: 0s;
+    }
+    .p-words :is(h1, h2) {
+      margin: 0;
+      font-size: clamp(2.4rem, min(4.6vw, 8svh), 5rem);
+    }
+    .p-words p {
+      display: block;
+    }
+
+    @media (max-aspect-ratio: 1) {
+      .p-stage {
+        --x: 50vw;
+        --y: 9.75rem;
+        --star: min(24vw, 8rem);
+      }
+      .p-light {
+        top: 0;
+        left: calc(var(--x) - 0.25rem);
+        width: 0.5rem;
+        height: var(--y);
+        background: linear-gradient(transparent, var(--foreground) 70%);
+        animation-name: p-arrive-down;
+        transform-origin: 50% 0;
+      }
+      .p-photo {
+        top: calc(var(--y) + 1rem);
+        right: 0;
+        width: 100%;
+        height: calc(74svh - var(--y));
+        mask-image: none;
+      }
+      /* The words stand on the dark, over the end of the light. */
+      .p-stage::after {
+        content: "";
+        position: absolute;
+        z-index: 1;
+        inset: 48% 0 0;
+        background: linear-gradient(transparent, var(--background) 48%);
+        pointer-events: none;
+      }
+      .p-words {
+        top: auto;
+        right: 1.5rem;
+        bottom: clamp(1.25rem, 4svh, 2.5rem);
+        left: 1.5rem;
+        width: auto;
+      }
+    }
+    @media (max-aspect-ratio: 1) and (max-height: 740px) {
+      .p-stage {
+        --y: 8.25rem;
+        --star: 5rem;
+      }
+      .p-photo {
+        height: calc(62svh - var(--y));
+      }
+      .p-stage::after {
+        inset: 50% 0 0;
+        background: linear-gradient(transparent, var(--background) 24%);
+      }
+      .p-label {
+        font-size: 1rem;
+      }
+      .p-words :is(h1, h2) {
+        font-size: 2.1rem;
+      }
+      .p-words p {
+        margin-top: 0.6rem;
+        font-size: 1rem;
+        line-height: 1.45;
+      }
+    }
+  }
+}
+
+@keyframes p-arrive {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes p-arrive-down {
+  from {
+    transform: scaleY(0);
+  }
+}
