@@ -3,7 +3,8 @@ import { useMemo } from "react";
 // Use identical star positions in the server markup and the hydrated page.
 function sample(index: number) {
   const value = Math.sin((index + 1) * 12.9898) * 43758.5453;
-  return value - Math.floor(value);
+  // Rounded, because the last decimals differ between the server and some browsers.
+  return Math.round((value - Math.floor(value)) * 1e4) / 1e4;
 }
 
 export function Starfield({ count = 80, className = "" }: { count?: number; className?: string }) {

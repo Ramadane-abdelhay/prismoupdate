@@ -1,5 +1,5 @@
 import { liveQuery } from "../../lib/motion";
-import { createPace } from "../../lib/pace";
+import { linger } from "../../lib/pace";
 import { loadStarPath } from "../../lib/star";
 import { createStage, type StageState } from "./stage";
 
@@ -97,9 +97,19 @@ export function startJourney(root: HTMLElement) {
   let targetX = 0;
   let targetY = 0;
   let disposed = false;
-  const pace = createPace(root, { live: () => query.matches && !disposed, wake });
+  // Where each scene lingers, as progress through it: one place per new thing.
+  const spots = (count: number, spread: number, offset: number) =>
+    Array.from({ length: count }, (_, i) => (i + offset) / spread);
+  const rests: Partial<Record<Name, number[]>> = {
+    inside: spots(beats.length, beats.length + 0.35, 0.7),
+    worlds: spots(worlds.length, worlds.length + 0.3, 0.75),
+    method: spots(steps.length, steps.length + 0.2, 0.55),
+    services: spots(panels.length, panels.length - 0.35, 0),
+    manifesto: [0.85],
+  };
 
-  const progress = (name: Name) => (scroll - sections[name].top) / sections[name].run;
+  const progress = (name: Name) =>
+    linger((scroll - sections[name].top) / sections[name].run, rests[name] ?? []);
   const isLight = () => Number(document.documentElement.classList.contains("light"));
 
   function boxIn(box: HTMLElement) {
@@ -137,30 +147,8 @@ export function startJourney(root: HTMLElement) {
         size: slot.width / 0.851, // the shader draws the flat star at 85% of its box
       };
     }
-    placeStops();
     stage?.resize(quality);
     wake();
-  }
-
-  function placeStops() {
-    const along = (name: Name, count: number, spread: number, offset: number) =>
-      Array.from(
-        { length: count },
-        (_, i) => sections[name].top + ((i + offset) / spread) * sections[name].run,
-      );
-    const head = root.querySelector<HTMLElement>(".j-services-head")!.getBoundingClientRect();
-    // Where the scroll rests: one place for every new thing in the story.
-    pace.setStops([
-      0,
-      ...along("inside", beats.length, beats.length + 0.35, 0.7),
-      ...along("worlds", worlds.length, worlds.length + 0.3, 0.75),
-      ...along("method", steps.length, steps.length + 0.2, 0.55),
-      head.top + window.scrollY + head.height / 2 - vh / 2,
-      ...along("services", panels.length, panels.length - 0.35, 0),
-      ...along("manifesto", 1, 1, 0.85),
-      total,
-      total + vh,
-    ]);
   }
 
   function idleAngle(): [number, number, number] {
@@ -400,7 +388,6 @@ export function startJourney(root: HTMLElement) {
     const dt = Math.min(0.05, gap / 1000);
     last = now;
     time += dt;
-    const gliding = pace.step(gap / 1000);
     const target = window.scrollY;
     scroll += (target - scroll) * (1 - Math.exp(-(coarse ? 14 : 9) * Math.min(0.25, gap / 1000)));
     const settled = Math.abs(target - scroll) < 0.3;
@@ -426,7 +413,7 @@ export function startJourney(root: HTMLElement) {
       drawn = false;
     }
     // Sleep completely wherever nothing moves on its own.
-    if (state || !settled || gliding) wake();
+    if (state || !settled) wake();
   }
 
   function wake() {
@@ -464,7 +451,6 @@ export function startJourney(root: HTMLElement) {
     }
     cancelAnimationFrame(frame);
     frame = 0;
-    pace.free();
     if (footerWorld) footerWorld.style.opacity = "";
     root.querySelectorAll<HTMLElement>("[style]").forEach((el) => {
       el.style.transform = "";
@@ -483,14 +469,14 @@ export function startJourney(root: HTMLElement) {
     targetY = (e.clientY / innerHeight - 0.5) * 0.48;
   };
   const jump = (top: number) => {
-    pace.free();
     window.scrollTo({ top, behavior: "smooth" });
   };
   const onClick = (e: MouseEvent) => {
     const button = (e.target as Element).closest<HTMLElement>("[data-goto]");
     if (!button) return;
     const section = sections[button.dataset.goto as Name];
-    jump(pace.from(section.top));
+    const name = button.dataset.goto as Name;
+    jump(name === "final" ? total : section.top + (rests[name]?.[0] ?? 0) * section.run);
   };
   // Tabbing to a link that is still far down the tunnel flies you to it.
   const onFocus = (e: FocusEvent) => {
@@ -542,7 +528,6 @@ export function startJourney(root: HTMLElement) {
     size.disconnect();
     query.removeEventListener("change", refresh);
     window.removeEventListener("scroll", onScroll);
-    pace.destroy();
     window.removeEventListener("pointermove", onMove);
     document.removeEventListener("visibilitychange", onScroll);
     root.removeEventListener("click", onClick);

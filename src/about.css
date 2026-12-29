@@ -443,7 +443,7 @@
 @media (min-height: 480px) {
   :where(html[data-motion]) {
     .a-eye {
-      height: 210svh;
+      height: 240svh;
     }
     .a-eye-stage {
       position: sticky;
@@ -505,7 +505,7 @@
     }
 
     .a-method {
-      height: 260svh;
+      height: 360svh;
     }
     .a-method-stage {
       position: sticky;

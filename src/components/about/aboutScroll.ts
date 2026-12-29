@@ -1,5 +1,5 @@
 import { liveQuery } from "../../lib/motion";
-import { createPace } from "../../lib/pace";
+import { linger } from "../../lib/pace";
 import { polygon, starPoints, starPolygon, type Point } from "../../lib/star";
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
@@ -62,12 +62,6 @@ export function startAboutScroll(root: HTMLElement) {
   // Smoothed progress of the three scenes; -1 means "not drawn yet".
   const now = [-1, -1, -1];
   const lit: number[] = [];
-  const pace = createPace(root, { live: () => query.matches && !disposed, wake, reach: 1.3 });
-  // The moments worth a pause: the open eye, then spark, atmosphere, finished piece.
-  const along = (el: HTMLElement, p: number) => {
-    const rect = el.getBoundingClientRect();
-    return rect.top + window.scrollY + p * (rect.height - window.innerHeight);
-  };
 
   function measure() {
     const rect = stage.getBoundingClientRect();
@@ -81,7 +75,6 @@ export function startAboutScroll(root: HTMLElement) {
       r: star.width / 2,
     };
     box = { w: form.offsetWidth, h: form.offsetHeight };
-    pace.setStops([0, along(eye, 0.92), ...[0.12, 0.48, 0.93].map((p) => along(method, p))]);
     now.fill(-1);
     wake();
   }
@@ -157,7 +150,7 @@ export function startAboutScroll(root: HTMLElement) {
     frame = 0;
     const gap = Math.min(0.25, (time - last) / 1000);
     last = time;
-    let moving = pace.step(gap);
+    let moving = false;
     const screen = window.innerHeight;
     const pinned = (el: HTMLElement) => {
       const rect = el.getBoundingClientRect();
@@ -165,9 +158,9 @@ export function startAboutScroll(root: HTMLElement) {
     };
     const text = speech.getBoundingClientRect();
     const target = [
-      pinned(eye),
+      linger(pinned(eye), [0.92]),
       clamp((screen * 0.86 - text.top) / (text.height + screen * 0.28)),
-      pinned(method),
+      linger(pinned(method), [0.12, 0.48, 0.93]),
     ];
     const draw = [drawEye, drawWords, drawMethod];
     target.forEach((goal, i) => {
@@ -191,7 +184,6 @@ export function startAboutScroll(root: HTMLElement) {
     }
     cancelAnimationFrame(frame);
     frame = 0;
-    pace.free();
     lit.length = 0;
     [iris, portrait, left, right, caption, cue, form, glow, air, piece, ...words].forEach((el) => {
       el.removeAttribute("style");
@@ -201,7 +193,6 @@ export function startAboutScroll(root: HTMLElement) {
   const size = new ResizeObserver(refresh);
   size.observe(stage);
   size.observe(form);
-  size.observe(root);
   query.addEventListener("change", refresh);
   window.addEventListener("scroll", wake, { passive: true });
   // The title sets where the star sits, so measure again once its font is in.
@@ -211,7 +202,6 @@ export function startAboutScroll(root: HTMLElement) {
     disposed = true;
     cancelAnimationFrame(frame);
     size.disconnect();
-    pace.destroy();
     query.removeEventListener("change", refresh);
     window.removeEventListener("scroll", wake);
   };

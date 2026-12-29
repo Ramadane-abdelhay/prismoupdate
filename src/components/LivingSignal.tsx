@@ -67,6 +67,7 @@ export function SectionSignalObserver() {
       "main p[class*='uppercase'][class*='tracking-[0.4em]'], footer p[class*='uppercase'][class*='tracking-[0.4em]']";
     const labels = new Set<HTMLElement>();
     let frameId = 0;
+    let retry = 0;
 
     const scheduleVisibleUpdate = () => {
       window.cancelAnimationFrame(frameId);
@@ -75,9 +76,21 @@ export function SectionSignalObserver() {
       });
     };
 
+    // React has to take over the server's HTML before we change it, or it throws
+    // the page away and builds it again. It marks every element it has taken over.
+    const started = performance.now();
+    const isReady = (label: HTMLElement) =>
+      performance.now() - started > 6000 ||
+      Object.keys(label).some((key) => key.startsWith("__reactFiber"));
+
     const collectLabels = () => {
+      let waiting = false;
       document.querySelectorAll<HTMLElement>(labelSelector).forEach((label) => {
         if (labels.has(label)) return;
+        if (!isReady(label)) {
+          waiting = true;
+          return;
+        }
         labels.add(label);
         const text = label.textContent ?? "";
         label.textContent = "";
@@ -96,6 +109,10 @@ export function SectionSignalObserver() {
         label.classList.add("signal-label");
         observer.observe(label);
       });
+      if (waiting) {
+        window.clearTimeout(retry);
+        retry = window.setTimeout(collectLabels, 120);
+      }
       scheduleVisibleUpdate();
     };
 
@@ -125,13 +142,14 @@ export function SectionSignalObserver() {
     const mutationObserver = new MutationObserver(collectLabels);
 
     collectLabels();
-    window.setTimeout(collectLabels, 240);
+    retry = window.setTimeout(collectLabels, 240);
     mutationObserver.observe(document.body, { childList: true, subtree: true });
     window.addEventListener("resize", updateVisibleLabels);
 
     return () => {
       observer.disconnect();
       mutationObserver.disconnect();
+      window.clearTimeout(retry);
       window.cancelAnimationFrame(frameId);
       window.removeEventListener("resize", updateVisibleLabels);
       labels.forEach((label) => {
