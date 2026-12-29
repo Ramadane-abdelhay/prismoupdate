@@ -1,70 +1,113 @@
-/* About page: calm on purpose. One portrait, a few words, one thing to play with. */
+/* About page: "See through his eye". The first half is a normal page; the media
+   query at the end pins the eye and the method. aboutScroll.ts uses the same height. */
+
 .about {
-  display: grid;
-  gap: clamp(7rem, 20vh, 12rem);
-  padding: clamp(7.5rem, 17vh, 10rem) max(1.5rem, calc((100vw - 72rem) / 2))
-    clamp(7rem, 20vh, 12rem);
+  position: relative;
   background: var(--background);
 }
-.about > * {
-  min-width: 0;
+.a-wrap,
+.a-method-stage {
+  padding-inline: max(1.5rem, calc((100vw - 77rem) / 2));
 }
-.about h2 {
-  max-width: 20ch;
-  font: 400 clamp(2.1rem, 4.6vw, 4rem) / 1.08 var(--font-display);
+.a-heading {
+  max-width: 17ch;
+  font: 400 clamp(2.4rem, 6vw, 5.2rem) / 1.02 var(--font-display);
   letter-spacing: -0.035em;
   text-wrap: balance;
+}
+.a-hint {
+  margin-top: 1.25rem;
+  font-size: 1.05rem;
+  color: var(--muted-foreground);
 }
 .about :is(a, button):focus-visible {
   outline: 2px solid var(--foreground);
   outline-offset: 4px;
 }
 
-.a-intro {
-  display: grid;
-  gap: 2.25rem;
+/* 1. The eye */
+.a-eye-stage {
+  position: relative;
+  overflow: hidden;
+  overflow: clip;
 }
-.a-intro h1 {
-  font: 400 clamp(3.6rem, 9.5vw, 8.5rem) / 0.95 var(--font-display);
+.a-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  padding: 9rem 1.5rem 3rem;
+  font: 400 clamp(3.4rem, 10vw, 10.5rem) / 1 var(--font-display);
   letter-spacing: -0.05em;
 }
-.a-intro h1 span {
-  display: block;
-  width: fit-content;
-  padding: 0 0.08em 0.08em 0;
+.a-title > span {
+  white-space: nowrap;
 }
-.a-intro img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 5;
+.a-prismo > span {
+  padding-right: 0.08em;
+}
+.a-slot {
+  flex: none;
+  width: 0.35em;
+}
+.a-iris {
+  position: relative;
+  --iris: 80svh;
+  height: var(--iris);
+  overflow: hidden;
+  background: #dde5dd;
+}
+.a-portrait {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: auto;
+  max-width: none;
+  height: 100%;
+  aspect-ratio: 1;
+  margin-left: calc(var(--iris) / -2);
   object-fit: cover;
-  border-radius: 1.5rem;
+  /* Melt the photo into the plain background on wide screens. */
+  mask: linear-gradient(90deg, transparent 1%, #000 26%, #000 74%, transparent 99%);
 }
-.a-story {
-  max-width: 34rem;
-  font-size: 1.1rem;
-  line-height: 1.7;
-  color: color-mix(in srgb, var(--foreground) 78%, transparent);
-}
-.a-story p:first-child {
-  margin-bottom: 1.1rem;
-  font: 400 clamp(1.5rem, 2.3vw, 2rem) / 1.25 var(--font-display);
+.a-caption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 11rem max(1.5rem, calc((100vw - 77rem) / 2)) clamp(2rem, 8vh, 5rem);
+  background: linear-gradient(transparent, rgb(5 6 10 / 88%) 85%);
+  font: 400 clamp(1.4rem, 2.6vw, 2.3rem) / 1.25 var(--font-display);
   letter-spacing: -0.02em;
-  color: var(--foreground);
+  color: #f4f6fb;
 }
-@media (min-width: 800px) {
-  .a-intro {
-    grid-template-columns: minmax(0, 1fr) min(38%, 27rem);
-    grid-template-rows: 1fr auto;
-    gap: 2rem clamp(2.5rem, 6vw, 6rem);
-  }
-  .a-intro img {
-    grid-area: 1 / 2 / span 2;
-  }
+.a-caption span {
+  display: block;
+  max-width: 30ch;
+}
+/* On a light page the pale photo needs colour to stand out as a star. */
+.light .a-iris::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(115deg, #6fd7ff 15%, #ab90ff 48%, #ff7dbd 72%, #ffb04d);
+  mix-blend-mode: multiply;
+  opacity: 0.75;
+}
+.a-caption {
+  z-index: 2;
+}
+.a-cue {
+  display: none;
 }
 
-.about h2 > .a-plain,
-.about h2 > .a-plain + span {
+/* 2. The lens */
+.a-look {
+  padding-block: clamp(6rem, 16vh, 11rem) 4rem;
+}
+.a-look .a-heading {
+  max-width: none;
+}
+.a-look .a-heading > span {
   display: block;
 }
 .a-plain {
@@ -72,8 +115,8 @@
 }
 .a-lens {
   position: relative;
-  height: min(70svh, 40rem);
-  margin-top: 2.5rem;
+  height: min(64svh, 40rem);
+  margin-top: 2rem;
   overflow: hidden;
   border-radius: 1.75rem;
   background: #777;
@@ -110,59 +153,404 @@
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
-.a-lens-bar {
+.a-lens-bar,
+.a-lens-bar > div {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem 1.5rem;
-  margin-top: 1.1rem;
-  color: var(--muted-foreground);
+  gap: 0.6rem;
 }
-.a-all {
+.a-lens-bar {
+  justify-content: space-between;
+  margin-top: 1.25rem;
+}
+.a-lens-bar button {
   display: flex;
   align-items: center;
   gap: 0.6rem;
   min-height: 2.75rem;
-  color: var(--foreground);
-  text-decoration: underline transparent;
-  text-underline-offset: 0.3em;
+  padding: 0.6rem 1.15rem;
+  border: 1px solid color-mix(in srgb, var(--foreground) 28%, transparent);
+  border-radius: 99px;
   cursor: pointer;
-  transition: text-decoration-color 0.25s;
+  transition:
+    background-color 0.25s,
+    color 0.25s,
+    border-color 0.25s;
 }
-.a-all:hover {
-  text-decoration-color: currentColor;
+.a-lens-bar button:hover {
+  border-color: var(--foreground);
+}
+.a-lens-bar :is([aria-pressed="true"], .a-all) {
+  border-color: var(--foreground);
+  background: var(--foreground);
+  color: var(--background);
 }
 .a-all .star-mask {
   width: 0.95rem;
 }
+
 @media (max-width: 639px) {
   .a-lens {
-    height: 58svh;
+    height: 56svh;
   }
 }
 
-.a-steps {
+/* 3. The way I see */
+.a-say {
+  padding-block: clamp(6rem, 18vh, 12rem);
+}
+.a-speech {
   display: grid;
-  gap: 2.25rem clamp(2rem, 5vw, 4.5rem);
-  margin-top: clamp(2.5rem, 7vh, 4.5rem);
+  gap: 0.7em;
+  max-width: 24em;
+  margin-top: 2rem;
+  font: 400 clamp(1.8rem, 4.4vw, 3.9rem) / 1.18 var(--font-display);
+  letter-spacing: -0.03em;
 }
-.a-steps h3 {
-  font: 400 1.6rem/1.2 var(--font-display);
-  letter-spacing: -0.025em;
+.a-vow {
+  margin-top: clamp(3rem, 9vh, 6rem);
+  font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+  line-height: 1.5;
 }
-.a-steps p {
+.a-vow p + p {
+  color: var(--muted-foreground);
+}
+
+/* 4. The method */
+.a-method-stage {
+  display: grid;
+  gap: 3rem;
+  padding-block: 5rem;
+}
+.a-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.a-form {
+  position: relative;
+  width: min(24rem, 100%);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: var(--foreground);
+}
+.a-air,
+.a-piece {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.a-air {
+  background:
+    radial-gradient(circle at 80% 15%, #ffe66b, transparent 48%),
+    radial-gradient(circle at 15% 85%, #91f27c, transparent 44%),
+    linear-gradient(115deg, #6fd7ff 8%, #ab90ff 46%, #ff7dbd 72%, #ffb04d);
+}
+/* Plain gradients instead of a blur filter: far cheaper on phones. */
+.a-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(68rem, 165vw);
+  aspect-ratio: 1;
+  margin: calc(min(68rem, 165vw) / -2) 0 0 calc(min(68rem, 165vw) / -2);
+  background:
+    radial-gradient(circle at 38% 40%, rgb(111 215 255 / 42%), transparent 32%),
+    radial-gradient(circle at 63% 38%, rgb(255 125 189 / 42%), transparent 32%),
+    radial-gradient(circle at 60% 63%, rgb(255 176 77 / 34%), transparent 32%),
+    radial-gradient(circle at 38% 62%, rgb(141 92 255 / 42%), transparent 32%);
+  opacity: 0.4;
+  pointer-events: none;
+}
+.a-steps {
+  position: relative;
+  display: grid;
+  gap: 2.5rem;
+}
+.a-step h3 {
+  font: 400 clamp(1.7rem, 3.2vw, 2.8rem) / 1.1 var(--font-display);
+  letter-spacing: -0.03em;
+}
+.a-step p {
   max-width: 36ch;
-  margin-top: 0.7rem;
-  line-height: 1.65;
-  color: color-mix(in srgb, var(--foreground) 74%, transparent);
+  margin-top: 0.9rem;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--foreground) 78%, transparent);
 }
-@media (min-width: 800px) {
-  .a-steps {
-    grid-template-columns: repeat(3, 1fr);
+.a-method {
+  position: relative;
+  overflow: clip;
+}
+
+/* 5. The spectrum */
+.a-spectrum {
+  padding-block: clamp(6rem, 16vh, 11rem);
+}
+.a-bands {
+  display: flex;
+  flex-direction: column;
+  margin-top: 2.5rem;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  color: #090b12;
+}
+.a-band button {
+  width: 100%;
+  padding: 1.05rem 1.25rem;
+  font: 500 1.6rem/1.2 var(--font-display);
+  letter-spacing: -0.03em;
+  text-align: left;
+  cursor: pointer;
+}
+.about .a-band :focus-visible {
+  outline-color: #090b12;
+  outline-offset: -5px;
+  border-radius: 1rem;
+}
+.a-band-more {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s;
+}
+.a-band-more > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.a-band[data-open] .a-band-more {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.a-band-more img {
+  display: block;
+  width: calc(100% - 2.5rem);
+  height: auto;
+  aspect-ratio: 1;
+  margin-inline: auto;
+  border-radius: 1.1rem;
+  object-fit: cover;
+}
+.a-band-text {
+  padding: 1.1rem 1.25rem 1.5rem;
+  line-height: 1.55;
+}
+.a-band-text p:first-child {
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+.a-band-text a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+  padding-block: 0.4rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+@media (min-width: 900px) {
+  .a-bands {
+    flex-direction: row;
+    height: min(82svh, 42rem);
+  }
+  .a-band {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    transition: flex-grow 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .a-band[data-open] {
+    flex-grow: 5.5;
+  }
+  .a-band:not([data-open]):hover {
+    flex-grow: 1.25;
+  }
+  .a-band h3 {
+    height: 100%;
+  }
+  .a-band button {
+    display: flex;
+    height: 100%;
+    padding: 1.6rem;
+    font-size: clamp(2rem, 3vw, 2.9rem);
+    line-height: 1;
+    writing-mode: vertical-rl;
+  }
+  /* The word reads upwards along the left edge of its band. */
+  .a-band button {
+    align-items: flex-start;
+    transform: rotate(180deg);
+  }
+  .a-band-more {
+    position: absolute;
+    inset: 1.25rem 1.25rem 1.25rem 6.25rem;
+    display: block;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .a-band[data-open] .a-band-more {
+    pointer-events: auto;
+    transition: opacity 0.5s 0.35s;
+  }
+  /* A fixed width keeps the text from rewrapping while the band slides open. */
+  .a-band-more > div {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 1.1rem;
+    width: min(36.5rem, calc(50vw - 8rem));
+    height: 100%;
+  }
+  .a-band-more img {
+    width: auto;
+    max-width: 100%;
+    height: 100%;
+    aspect-ratio: 4 / 5;
+    margin-inline: 0;
+  }
+  .a-band-text {
+    padding: 0;
   }
 }
 
-.a-end .j-button {
-  margin-top: 2.5rem;
+.a-end {
+  padding-block: 4rem clamp(7rem, 20vh, 13rem);
+  text-align: center;
+}
+.a-end h2 {
+  max-width: 15ch;
+  margin: 0 auto 2.75rem;
+  font: 400 clamp(2.7rem, 7.4vw, 6.4rem) / 1 var(--font-display);
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+:where(html:not([data-motion])) {
+  .a-band,
+  .a-band-more {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
+}
+
+@media (min-height: 480px) {
+  :where(html[data-motion]) {
+    .a-eye {
+      height: 210svh;
+    }
+    .a-eye-stage {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      height: 100lvh;
+    }
+    .a-title {
+      position: absolute;
+      inset: 0;
+      flex-wrap: nowrap;
+      padding: 0 1.5rem;
+    }
+    .a-title > span {
+      will-change: transform;
+    }
+    .a-slot {
+      width: 1.5em;
+      aspect-ratio: 1;
+      margin-inline: 0.12em;
+    }
+    .a-iris {
+      position: absolute;
+      --iris: 100lvh;
+      inset: 0;
+      /* Closed until the script has measured where the star sits. */
+      clip-path: circle(0);
+    }
+    .a-portrait {
+      transform-origin: 50% 44%;
+      will-change: transform;
+    }
+    .a-caption {
+      opacity: 0;
+    }
+    .a-cue {
+      position: absolute;
+      inset: auto 0 0;
+      display: grid;
+      justify-items: center;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted-foreground);
+    }
+    .a-cue i {
+      width: 1px;
+      height: 2.75rem;
+      background: linear-gradient(var(--foreground), transparent);
+    }
+    @media (max-aspect-ratio: 1) {
+      .a-title {
+        flex-direction: column;
+        font-size: 23vw;
+      }
+      .a-slot {
+        width: 2em;
+        margin: 0.12em 0 0.18em;
+      }
+    }
+
+    .a-method {
+      height: 260svh;
+    }
+    .a-method-stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      padding-block: 6.5rem 2rem;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      gap: 1rem;
+      overflow: clip;
+    }
+    .a-method .a-heading {
+      position: relative;
+      z-index: 1;
+      font-size: clamp(1.9rem, 4.4vw, 3.9rem);
+    }
+    .a-form {
+      width: auto;
+      height: min(100%, 34rem, 94vw);
+      will-change: clip-path;
+    }
+    .a-steps {
+      display: grid;
+      gap: 0;
+    }
+    .a-step {
+      grid-area: 1 / 1;
+      opacity: 0;
+      transform: translate3d(0, 1.5rem, 0);
+      transition:
+        opacity 0.35s,
+        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .a-step[data-on] {
+      opacity: 1;
+      transform: none;
+    }
+    @media (min-width: 900px) {
+      .a-method-stage {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: minmax(0, 1fr) auto;
+        padding-bottom: 5rem;
+      }
+      .a-visual {
+        grid-area: 1 / 2 / span 2;
+      }
+    }
+  }
 }

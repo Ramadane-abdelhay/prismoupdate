@@ -835,3 +835,20 @@
     transform: translateY(2.2rem);
   }
 }
+
+/* On touch screens one swipe leads to the next thing (see lead() in engine.ts). */
+html[data-stops="next"] {
+  scroll-snap-type: y mandatory;
+}
+html[data-stops="near"] {
+  scroll-snap-type: y proximity;
+}
+.j-stop {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}

@@ -1,15 +1,19 @@
-import { calmQuery } from "../../lib/motion";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { calmQuery } from "../../lib/motion";
 import { starPolygon } from "../../lib/star";
 
+export type LensView = { name: string; image: string; alt: string };
+
 /** A grey photo with a star-shaped glass on it. Colour only exists inside the glass. */
-export function LensPhoto({ image, alt }: { image: string; alt: string }) {
+export function LensPhoto({ views }: { views: LensView[] }) {
+  const [at, setAt] = useState(0);
   const [all, setAll] = useState(false);
   const frame = useRef<HTMLDivElement>(null);
   const color = useRef<HTMLDivElement>(null);
   const photo = useRef<HTMLImageElement>(null);
   const ring = useRef<SVGSVGElement>(null);
   const live = useRef({ all: false, hold: 0, x: 0.5, y: 0.5, wake: () => {} });
+  const view = views[at];
 
   useEffect(() => {
     live.current.all = all;
@@ -96,15 +100,15 @@ export function LensPhoto({ image, alt }: { image: string; alt: string }) {
   }
 
   const source = {
-    src: `/images/story/lens-${image}.webp`,
-    srcSet: `/images/story/lens-${image}-s.webp 720w, /images/story/lens-${image}.webp 1300w`,
+    src: `/images/story/lens-${view.image}.webp`,
+    srcSet: `/images/story/lens-${view.image}-s.webp 720w, /images/story/lens-${view.image}.webp 1300w`,
     sizes: "(min-width: 1280px) 1232px, 100vw",
   };
 
   return (
     <div>
       <div ref={frame} className="a-lens" onPointerMove={move} onPointerDown={move}>
-        <img {...source} alt={alt} loading="lazy" draggable={false} className="a-grey" />
+        <img {...source} alt={view.alt} loading="lazy" draggable={false} className="a-grey" />
         <div ref={color} className="a-color" aria-hidden="true">
           <img ref={photo} {...source} alt="" loading="lazy" draggable={false} />
         </div>
@@ -122,7 +126,13 @@ export function LensPhoto({ image, alt }: { image: string; alt: string }) {
         </svg>
       </div>
       <div className="a-lens-bar">
-        <p>Move the star across the photo.</p>
+        <div role="group" aria-label="Choose a photo">
+          {views.map((item, i) => (
+            <button key={item.image} type="button" aria-pressed={i === at} onClick={() => setAt(i)}>
+              {item.name}
+            </button>
+          ))}
+        </div>
         <button type="button" className="a-all" aria-pressed={all} onClick={() => setAll(!all)}>
           <span className="star-mask" aria-hidden="true" />
           {all ? "Back to the lens" : "See it all as Prismo"}
