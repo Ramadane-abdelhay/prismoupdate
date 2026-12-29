@@ -232,18 +232,19 @@ export function startJourney(root: HTMLElement) {
 
     // The star comes home, then flies down to complete the logo in the footer.
     const fall = (scroll - total) / vh;
+    const tall = innerWidth <= innerHeight;
     if (final > -0.4 && fall < 1) {
       const arrive = smooth(-0.3, 0.75, final);
-      const fly = smooth(0, 0.8, fall);
+      const fly = smooth(0, tall ? 0.7 : 0.8, fall);
       // The logo is still scrolling into place: aim for where it is right now.
       const rising = Math.max(0, total + vh - window.scrollY);
-      const face = 1 - smooth(0.3, 0.8, fall);
+      const face = 1 - smooth(0.3, tall ? 0.68 : 0.8, fall);
       const idle = idleAngle();
       state.star = {
         x: mix(finalStar.x, landing.x, fly),
         y: mix(finalStar.y, landing.y + rising, fly),
         size: Math.max(1, mix(finalStar.size, landing.size, fly) * arrive),
-        alpha: arrive * (1 - smooth(0.88, 0.98, fall)),
+        alpha: arrive * (1 - (tall ? smooth(0.73, 0.79, fall) : smooth(0.88, 0.98, fall))),
         angle: [
           idle[0] * face,
           idle[1] * face - (1 - arrive) * 5 + fly * Math.PI * 2,
@@ -362,8 +363,14 @@ export function startJourney(root: HTMLElement) {
         (smooth(0.45, 0.95, final) * (1 - smooth(0, 0.22, fall))).toFixed(3),
       );
       // Leave the gap in the logo empty until the glass star arrives in it.
-      if (stage && footerWorld) footerWorld.style.opacity = smooth(0.82, 0.9, fall).toFixed(3);
-      finalCopy.style.opacity = shown.toFixed(3);
+      // On a phone they change places early, before the words come in, so from there
+      // the whole logo moves as one.
+      const tall = innerWidth <= innerHeight;
+      const landed = tall ? smooth(0.69, 0.74, fall) : smooth(0.82, 0.9, fall);
+      if (stage && footerWorld) footerWorld.style.opacity = landed.toFixed(3);
+      // There the star falls straight through the text, so the text goes first.
+      const gone = tall ? smooth(0.04, 0.24, fall) : 0;
+      finalCopy.style.opacity = (shown * (1 - gone)).toFixed(3);
       finalCopy.style.transform = `translate3d(0,${((1 - shown) * 60).toFixed(1)}px,0)`;
     }
 

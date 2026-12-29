@@ -1,0 +1,492 @@
+/* The page of one project. Light goes into the star, and its own colours come out. */
+.c-page {
+  position: relative;
+  --side: max(clamp(1.25rem, 4.5vw, 4.5rem), calc((100vw - 88rem) / 2));
+  overflow-x: clip;
+  background: var(--background);
+}
+.c-page figure {
+  overflow: hidden;
+  aspect-ratio: var(--ratio);
+  margin: 0;
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--colour) 30%, var(--background));
+}
+.c-page :is(img, video) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.c-stage {
+  position: relative;
+  padding: 6.75rem var(--side) 0;
+}
+.c-flood {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--colour) 55%, var(--background));
+}
+.c-back,
+.c-stage .c-name,
+.c-photo {
+  position: relative;
+}
+.c-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+}
+.c-back svg {
+  transition: transform 0.3s;
+}
+.c-back:hover svg {
+  transform: translateX(-0.3rem);
+}
+/* The photo stands in the title, as large as the letters. */
+.c-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.16em;
+  font: 400 min(13vw, 86vw / (var(--letters) * 0.53 + var(--ratio) * 0.8 + 0.3)) / 1
+    var(--font-display);
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+.c-slot {
+  flex: none;
+  height: 0.8em;
+  aspect-ratio: var(--ratio);
+  overflow: hidden;
+  border-radius: 0.09em;
+}
+@media (max-aspect-ratio: 1) {
+  .c-name {
+    flex-direction: column;
+    gap: 0.22em;
+    font-size: min(24vw, 86vw / (var(--longest) * 0.55));
+  }
+  .c-slot {
+    height: auto;
+    width: min(52vw, 26svh * var(--ratio));
+    border-radius: 0.75rem;
+  }
+}
+.c-stage .c-name {
+  margin-block: 1rem 2rem;
+}
+.c-stage .c-slot {
+  display: none;
+}
+.c-photo {
+  width: min(100%, (100svh - 9rem) * var(--ratio));
+  margin-inline: auto;
+}
+
+.c-about {
+  display: grid;
+  gap: 3rem;
+  padding: clamp(4rem, 14svh, 9rem) var(--side) clamp(4rem, 12svh, 8rem);
+  background: linear-gradient(
+    color-mix(in srgb, var(--colour) 55%, var(--background)),
+    var(--background)
+  );
+}
+.c-about > p {
+  max-width: 24ch;
+  font: 400 clamp(1.9rem, 3.7vw, 3.7rem) / 1.12 var(--font-display);
+  letter-spacing: -0.035em;
+  text-wrap: pretty;
+}
+.c-about dl {
+  display: grid;
+  align-content: end;
+  gap: 1rem;
+}
+.c-about dl div {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid color-mix(in srgb, var(--foreground) 20%, transparent);
+}
+.c-about dt {
+  opacity: 0.7;
+}
+
+.c-prism {
+  position: relative;
+  height: 95svh;
+}
+.c-ray {
+  position: absolute;
+  left: calc(50% - 1.5rem);
+  width: 3rem;
+  height: 32%;
+  background: radial-gradient(
+    50% 100% at 50% 100%,
+    color-mix(in srgb, var(--foreground) 85%, transparent),
+    transparent
+  );
+  mask: linear-gradient(
+    90deg,
+    transparent,
+    rgb(0 0 0 / 0.25) 40%,
+    #000 48% 52%,
+    rgb(0 0 0 / 0.25) 60%,
+    transparent
+  );
+  transform-origin: top;
+}
+/* White light goes in. What comes out has no edges: every colour melts into the next one. */
+.c-beam {
+  --half: 62deg;
+  position: absolute;
+  top: 32%;
+  left: 50%;
+  width: 190vw;
+  height: 135svh;
+  background: conic-gradient(
+    from calc(180deg - var(--half)) at 50% 0,
+    transparent,
+    var(--c1) calc(var(--half) * 0.4),
+    var(--c2) calc(var(--half) * 0.7),
+    var(--c3) var(--half),
+    var(--c4) calc(var(--half) * 1.3),
+    var(--c5) calc(var(--half) * 1.6),
+    transparent calc(var(--half) * 2)
+  );
+  mask: radial-gradient(farthest-side at 50% 0, #000 12%, rgb(0 0 0 / 0.6) 50%, transparent);
+  transform: translateX(-50%);
+  transform-origin: 50% 0;
+}
+@media (max-aspect-ratio: 1) {
+  .c-beam {
+    --half: 40deg;
+    width: 270svh;
+  }
+}
+.c-star {
+  position: absolute;
+  top: 32%;
+  left: 50%;
+  width: clamp(5rem, 9vw, 8.5rem);
+  aspect-ratio: 1;
+  background: var(--foreground);
+  transform: translate(-50%, -50%);
+}
+
+/* The photos, one at a time, in the fog. */
+.c-show-stage {
+  position: relative;
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding: 4rem var(--side) 6rem;
+}
+.c-fog {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  background: linear-gradient(
+    transparent,
+    var(--c1),
+    var(--c2),
+    var(--c3),
+    var(--c4),
+    var(--c5),
+    transparent
+  );
+}
+.c-fog-next,
+.c-fog i,
+.c-last-star,
+.c-fall {
+  display: none;
+}
+.c-card {
+  position: relative;
+}
+.c-card figure {
+  --w: min(100vw - 2 * var(--side), 76svh * var(--ratio));
+  display: flex;
+  width: var(--w);
+  margin-inline: auto;
+}
+.c-card[data-joined] img {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.c-next {
+  position: relative;
+  display: grid;
+  gap: 2rem;
+  place-content: center;
+  justify-items: center;
+  min-height: 80svh;
+}
+.c-next-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.6rem;
+  border-radius: 99px;
+  background: var(--foreground);
+  color: var(--background);
+}
+.c-next-go svg {
+  transition: transform 0.3s;
+}
+.c-next:hover .c-next-go svg {
+  transform: translate(0.2rem, -0.2rem);
+}
+
+@media (min-width: 900px) {
+  .c-about {
+    grid-template-columns: 1.5fr 1fr;
+    gap: 5rem;
+  }
+}
+
+@media (min-height: 480px) {
+  :where(html[data-motion]) {
+    .c-open {
+      height: 240svh;
+    }
+    .c-stage {
+      position: sticky;
+      top: 0;
+      display: grid;
+      place-items: center;
+      height: 100vh;
+      height: 100lvh;
+      padding: 0;
+      overflow: hidden;
+      overflow: clip;
+    }
+    .c-flood {
+      opacity: 0;
+    }
+    .c-back {
+      position: absolute;
+      top: 6.25rem;
+      left: var(--side);
+    }
+    .c-stage .c-name {
+      margin: 0;
+    }
+    .c-stage .c-slot {
+      display: block;
+    }
+    .c-photo {
+      position: absolute;
+      top: calc(50% + 2rem);
+      left: 50%;
+      --w: min(100vw - 2 * var(--side), (100svh - 9rem) * var(--ratio));
+      width: var(--w);
+      margin: calc(var(--w) / var(--ratio) / -2) 0 0 calc(var(--w) / -2);
+      will-change: transform;
+    }
+    .c-photo:not([style]) {
+      visibility: hidden;
+    }
+    .c-photo figure {
+      border-radius: clamp(0.75rem, 2vw, 1.75rem);
+    }
+
+    .c-show {
+      height: calc((var(--length) + 1) * 100svh);
+      margin-top: -20svh;
+    }
+    .c-show-stage {
+      position: sticky;
+      top: 0;
+      display: block;
+      height: 100vh;
+      height: 100lvh;
+      padding: 0;
+      overflow: hidden;
+      overflow: clip;
+    }
+    .c-card,
+    .c-next {
+      position: absolute;
+      inset: 0;
+      will-change: transform;
+    }
+    .c-card {
+      display: grid;
+      place-content: center;
+      padding-top: 2.5rem;
+      pointer-events: none;
+    }
+    .c-card:not([style]),
+    .c-next:not([style]) {
+      visibility: hidden;
+    }
+    .c-card figure {
+      box-shadow: 0 2rem 5rem rgb(0 0 0 / 0.28);
+      animation: c-float 7s ease-in-out infinite alternate;
+    }
+    .c-card video {
+      pointer-events: auto;
+    }
+    .c-last-star {
+      display: block;
+      top: 50%;
+    }
+    .c-next-label,
+    .c-next-go {
+      position: absolute;
+    }
+    .c-next-label {
+      top: 7rem;
+      left: var(--side);
+    }
+    .c-next-go {
+      bottom: 11svh;
+    }
+
+    /* Fog: soft round lights that drift through each other. */
+    .c-fog {
+      background: none;
+      opacity: 1;
+      contain: strict;
+    }
+    .c-fog-next {
+      display: block;
+    }
+    .c-fog > div {
+      position: absolute;
+      inset: 0;
+      will-change: transform;
+    }
+    .c-fog i {
+      will-change: transform;
+    }
+    /* The fog fades out at the top and the bottom. */
+    .c-fog-next::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(var(--background), transparent 30% 78%, var(--background));
+    }
+    .c-prism {
+      z-index: 1;
+      pointer-events: none;
+    }
+    .c-fog i {
+      position: absolute;
+      display: block;
+      left: var(--x);
+      top: var(--y);
+      width: var(--s);
+      aspect-ratio: 1;
+      margin: calc(var(--s) / -2);
+      background: radial-gradient(
+        closest-side,
+        color-mix(in srgb, var(--light) 80%, transparent),
+        color-mix(in srgb, var(--light) 42%, transparent) 45%,
+        transparent
+      );
+      animation: c-drift 15s ease-in-out infinite alternate;
+    }
+    .c-fog i {
+      --s: max(75vw, 80svh);
+    }
+    .c-fog i:nth-child(1) {
+      --x: 12%;
+      --y: 30%;
+    }
+    .c-fog i:nth-child(2) {
+      --x: 34%;
+      --y: 78%;
+      animation-duration: 19s;
+      animation-direction: alternate-reverse;
+    }
+    .c-fog i:nth-child(3) {
+      --x: 52%;
+      --y: 38%;
+      animation-duration: 23s;
+    }
+    .c-fog i:nth-child(4) {
+      --x: 72%;
+      --y: 74%;
+      animation-duration: 17s;
+      animation-direction: alternate-reverse;
+    }
+    .c-fog i:nth-child(5) {
+      --x: 90%;
+      --y: 28%;
+      animation-duration: 21s;
+    }
+    /* While a video plays, nothing else moves. */
+    .c-show-stage[data-still] :is(.c-fog i, .c-card figure) {
+      animation-play-state: paused;
+    }
+
+    @media (max-aspect-ratio: 1) {
+      .c-next :is(.c-rest, .c-next-go) {
+        filter: opacity(calc(1 - var(--gone, 0)));
+      }
+    }
+    /* From the title of the next project into the logo of the footer. */
+    .c-fall {
+      position: absolute;
+      z-index: 3;
+      top: 0;
+      left: 0;
+      display: block;
+      pointer-events: none;
+      will-change: transform;
+    }
+    .c-fall:not([style*="transform"]) {
+      visibility: hidden;
+    }
+    .c-fall .star-mask {
+      position: absolute;
+      width: 6rem;
+      aspect-ratio: 1;
+      background: var(--foreground);
+    }
+    /* A soft beam of the next colour above the falling star. */
+    .c-fall::before {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: -4rem;
+      width: 8rem;
+      height: 62svh;
+      background: radial-gradient(50% 100% at 50% 100%, var(--next-light), transparent);
+      opacity: var(--trail, 0);
+      transform: scaleY(var(--trail, 0));
+      transform-origin: bottom;
+    }
+
+    /* One picture in two halves is larger than a phone: it slides by. */
+    @media (max-aspect-ratio: 1) {
+      .c-card[data-joined] figure {
+        --w: min(200vw - 4 * var(--side), 76svh * var(--ratio));
+      }
+    }
+  }
+}
+@keyframes c-float {
+  from {
+    transform: translateY(0.5rem) rotate(-0.6deg);
+  }
+  to {
+    transform: translateY(-0.5rem) rotate(0.6deg);
+  }
+}
+@keyframes c-drift {
+  from {
+    transform: translate(-9%, -7%) scale(0.9);
+  }
+  to {
+    transform: translate(12%, 10%) scale(1.15);
+  }
+}

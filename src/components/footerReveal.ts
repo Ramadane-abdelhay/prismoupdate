@@ -26,28 +26,32 @@ export function startFooterReveal(footer: HTMLElement) {
   let last = 0;
   let near = false;
   let disposed = false;
-  let current = -1;
+  let current = NaN;
   let start = { x: 0, y: 0, r: 1 };
   let width = 1;
   let height = 1;
+  /** On a phone the words stand above and below the star, and meet there from both sides. */
+  let tall = false;
 
   function measure() {
     const box = stage.getBoundingClientRect();
     const star = slot.getBoundingClientRect();
     width = box.width;
     height = box.height;
+    tall = innerWidth <= innerHeight;
     start = {
       x: star.left - box.left + star.width / 2,
       y: star.top - box.top + star.height / 2,
       r: star.width / 2,
     };
-    current = -1;
+    current = NaN;
     wake();
   }
 
   function draw(p: number) {
     // Wake up, hesitate, then open faster and faster.
-    const open = clamp((p - 0.06) / 0.86);
+    const wait = tall ? 0.1 : 0.06;
+    const open = clamp((p - wait) / (0.92 - wait));
     const grow = 0.6 * open + 0.4 * open ** 2;
     const full = Math.hypot(width, height) * 1.5;
     const r = start.r * Math.exp(Math.log(full / start.r) * grow);
@@ -70,8 +74,11 @@ export function startFooterReveal(footer: HTMLElement) {
 
     // The growing star pushes both words out of its way.
     const apart = Math.min(width, (r - start.r) * 0.95);
-    left.style.transform = `translate3d(${(x - start.x - apart).toFixed(1)}px,0,0)`;
-    right.style.transform = `translate3d(${(x - start.x + apart).toFixed(1)}px,0,0)`;
+    // On a phone PRISMO comes from the left and LAB from the right, right after the star
+    // has passed, and everything stops in the middle together.
+    const away = tall ? (1 - smooth(-0.16, -0.012, p)) * width : 0;
+    left.style.transform = `translate3d(${(x - start.x - apart - away).toFixed(1)}px,0,0)`;
+    right.style.transform = `translate3d(${(x - start.x + apart + away).toFixed(1)}px,0,0)`;
     flash.style.opacity = (1 - smooth(0.02, 0.3, open)).toFixed(3);
     rows.forEach((row, i) => {
       const travel = (p - 0.4) * width * 0.42 * (i % 2 ? 1 : -1);
@@ -85,8 +92,13 @@ export function startFooterReveal(footer: HTMLElement) {
     const gap = Math.min(0.25, (now - last) / 1000);
     last = now;
     const travel = Math.max(1, run.offsetHeight - innerHeight);
-    const target = Math.min(2, Math.max(0, -footer.getBoundingClientRect().top / travel));
-    const next = current < 0 ? target : mix(current, target, 1 - Math.exp(-12 * gap));
+    const target = Math.min(
+      2,
+      Math.max(tall ? -0.17 : 0, -footer.getBoundingClientRect().top / travel),
+    );
+    let next = Number.isNaN(current) ? target : mix(current, target, 1 - Math.exp(-12 * gap));
+    // The words are in place when the star is, however fast the swipe.
+    if (tall) next = Math.max(next, Math.min(target, 0) - 0.025);
     const settled = Math.abs(target - next) < 0.0005;
     const value = settled ? target : next;
     if (value !== current) draw((current = value));
@@ -105,7 +117,7 @@ export function startFooterReveal(footer: HTMLElement) {
       return;
     }
     world.style.clipPath = "";
-    rows.forEach((row) => row.removeAttribute("style"));
+    [left, right, ...rows].forEach((el) => el.removeAttribute("style"));
   }
 
   const watcher = new IntersectionObserver(

@@ -96,6 +96,7 @@ export function drawLine(root: HTMLElement) {
   let hold = { from: 0, to: 1, ring: 0 };
   /** The place for the star in the footer: from the top of the footer, and its size. */
   let landing = { y: 0, scale: 1 };
+  let early = 1;
 
   // Ready before the line gets there.
   images.forEach((image) => image.decode?.().catch(() => {}));
@@ -195,20 +196,13 @@ export function drawLine(root: HTMLElement) {
           });
         });
 
-        // Into the logo: from above between the words, or on a phone from the side.
+        // Straight down into the logo. On a phone the words come from both sides later,
+        // so there it lands a little early and rides along in its place.
+        early = innerWidth > innerHeight ? 1 : 0.84;
         const closing = boxes[boxes.length - 1].bottom;
         hold = { from: stop, to: release, ring: closing.y };
         const a = { x: closing.x, y: closing.y + release - stop };
-        const gap = target.y - a.y;
-        const right = page.width - side;
-        connect(
-          boxes.length,
-          a,
-          target,
-          innerWidth > innerHeight
-            ? join(a, target)
-            : `M${a.x} 0 C${a.x} 70 ${right} 30 ${right} 120 L${right} ${gap - 90} C${right} ${gap - 20} ${right - 40} ${gap} ${target.x} ${gap}`,
-        );
+        connect(boxes.length, a, target, join(a, target));
         pieces.forEach(({ paths, lengths }) =>
           paths.forEach((path, k) => (path.style.strokeDasharray = `${lengths[k]} ${lengths[k]}`)),
         );
@@ -219,7 +213,10 @@ export function drawLine(root: HTMLElement) {
         // Down the page with the scroll, then around the ring, then still, then the fall.
         const wait = hold.to - hold.from;
         const close = clamp((scrolled - hold.from) / (wait * RING));
-        const falling = clamp((scrolled - hold.to) / (height - hold.to));
+        const top = footer?.getBoundingClientRect().top ?? screen;
+        // On a phone a fast swipe may not leave the star behind.
+        const least = early < 1 ? 0.88 - top / screen : 0;
+        const falling = clamp(Math.max((scrolled - hold.to) / (height - hold.to), least) / early);
         const pen = falling
           ? mix(fall.from, fall.to, falling)
           : Math.min(scrolled, hold.from) +
@@ -253,7 +250,7 @@ export function drawLine(root: HTMLElement) {
         tail.style.strokeDasharray = `0 ${gone.toFixed(1)} ${Math.max(0, length * falling - gone).toFixed(1)} ${length * 2}`;
 
         // Landed: from here the star belongs to the footer.
-        const landed = p >= 0.9995 || (footer?.getBoundingClientRect().top ?? 1) < -0.04 * screen;
+        const landed = falling >= 0.9995 || top < -0.04 * screen;
         footer?.toggleAttribute("data-wait", !landed);
         const size = mix(1, landing.scale, smooth(0.3, 0.95, falling));
         // In the last part the star is inside it, so both stand perfectly still together.

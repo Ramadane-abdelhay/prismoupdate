@@ -179,6 +179,13 @@
     }
 
     @media (max-aspect-ratio: 1) {
+      .f-run {
+        height: 310svh;
+      }
+      /* First only the star is there. footerReveal.ts brings the words in. */
+      .f-logo img:not([style]) {
+        opacity: 0;
+      }
       .f-logo {
         flex-direction: column;
       }
