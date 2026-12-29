@@ -1,3 +1,4 @@
+import { calmQuery } from "../lib/motion";
 import { useEffect, useRef, useState } from "react";
 
 export function LivingSignal() {
@@ -8,7 +9,7 @@ export function LivingSignal() {
   const nextPoint = useRef(point);
 
   useEffect(() => {
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const reduceMotion = calmQuery();
     const coarsePointer = window.matchMedia("(pointer: coarse)");
 
     if (reduceMotion.matches || coarsePointer.matches) return;

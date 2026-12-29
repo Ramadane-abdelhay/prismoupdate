@@ -275,7 +275,7 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+:where(html:not([data-motion])) {
   .n-bar,
   .n-menu,
   .n-menu[data-open],

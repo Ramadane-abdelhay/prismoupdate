@@ -1,9 +1,6 @@
+import { liveQuery } from "../../lib/motion";
 import { loadStarPath } from "../../lib/star";
 import { createStage, type StageState } from "./stage";
-
-// Keep in step with the media query in journey.css. Everyone else (reduced
-// motion, phones held sideways) gets the same content as a normal page.
-const LIVE = "(prefers-reduced-motion: no-preference) and (min-height: 480px)";
 
 type Stage = NonNullable<ReturnType<typeof createStage>>;
 type Section = { el: HTMLElement; top: number; run: number };
@@ -47,7 +44,7 @@ export function startJourney(root: HTMLElement) {
   const one = (selector: string) => root.querySelector<HTMLElement>(selector)!;
 
   const canvas = root.querySelector<HTMLCanvasElement>(".j-canvas")!;
-  const query = matchMedia(LIVE);
+  const query = liveQuery();
   const coarse = matchMedia("(pointer: coarse)").matches;
 
   const names = ["hero", "inside", "worlds", "method", "services", "manifesto", "final"] as const;
@@ -446,6 +443,7 @@ export function startJourney(root: HTMLElement) {
     root.querySelectorAll<HTMLElement>("[style]").forEach((el) => {
       el.style.transform = "";
       el.style.opacity = "";
+      delete el.dataset.hidden;
     });
     all("[data-world] img").forEach((img) => img.setAttribute("loading", "lazy"));
     loadImages(root);

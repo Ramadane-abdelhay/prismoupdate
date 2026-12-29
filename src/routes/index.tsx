@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Fragment, useEffect, useRef, type CSSProperties } from "react";
+import { MotionButton } from "../components/MotionButton";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { featuredProjects } from "../lib/projects";
 
@@ -161,6 +162,7 @@ function Home() {
             Follow his vision
             <i />
           </div>
+          <MotionButton className="m-hero" />
         </div>
       </section>
 

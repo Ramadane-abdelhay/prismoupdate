@@ -439,390 +439,392 @@
 }
 
 /* ------------------------------------------------------------------------- */
-@media (prefers-reduced-motion: no-preference) and (min-height: 480px) {
-  .j-canvas {
-    position: fixed;
-  }
-  .journey[data-ready] .glass-fallback {
-    display: none;
-  }
-  .j-act {
-    height: calc(var(--length) * 1svh);
-  }
-  .j-act .j-stage {
-    position: sticky;
-    top: 0;
-    height: 100svh;
-    min-height: 0;
-    overflow: hidden;
-    overflow: clip;
-  }
-  /* Start each act exactly where the previous one lets go. */
-  .j-joined {
-    margin-top: -100svh;
-    pointer-events: none;
-  }
-  [data-act="hero"] {
-    --length: 260;
-  }
-  [data-act="inside"] {
-    --length: 460;
-  }
-  [data-act="worlds"] {
-    --length: calc(100 + 95 * var(--count));
-  }
-  [data-act="method"] {
-    --length: 560;
-  }
-  [data-act="services"] {
-    --length: 460;
-  }
-  [data-act="manifesto"] {
-    --length: 220;
-  }
-  [data-act="final"] {
-    --length: 170;
-  }
-
-  .j-beat,
-  .j-card {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    opacity: 0;
-    transform: translate(-50%, -50%);
-    will-change: transform, opacity;
-  }
-  .j-beat {
-    width: min(88vw, 74rem);
-  }
-  .j-beat a {
-    pointer-events: auto;
-  }
-  .j-beat[data-hidden] a {
-    pointer-events: none;
-  }
-  .j-scatter span:nth-child(1) {
-    transform: translateX(calc(-9vw * var(--lit, 0)));
-  }
-  .j-scatter span:nth-child(2) {
-    transform: translateX(calc(9vw * var(--lit, 0)));
-  }
-  .j-scatter span:nth-child(3) {
-    transform: translateX(calc(-2vw * var(--lit, 0)));
-  }
-  .j-beat .refraction-in {
-    transform: scaleX(clamp(0, var(--lit, 0) * 2, 1));
-  }
-  .j-beat .refraction-out {
-    transform: scaleX(clamp(0, var(--lit, 0) * 2 - 1, 1));
-  }
-
-  .j-worlds {
-    display: block;
-  }
-  .j-world {
-    position: absolute;
-    inset: 0;
-    display: block;
-    visibility: hidden;
-  }
-  .j-world[data-near] {
-    visibility: visible;
-  }
-  .j-card {
-    box-shadow: 0 30px 80px -30px rgb(0 0 0 / 70%);
-  }
-  .j-card:not([data-hidden]) {
-    pointer-events: auto;
-  }
-  .j-card-1 {
-    width: min(48svh, 34vw);
-  }
-  .j-card-2 {
-    width: min(25svh, 17vw);
-  }
-  .j-card-3 {
-    width: min(27svh, 18vw);
-  }
-  .j-worlds-title {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-  .j-captions {
-    position: absolute;
-    z-index: 20;
-    display: grid;
-    left: max(1.5rem, calc((100vw - 77rem) / 2));
-    bottom: 9svh;
-    width: min(38rem, 44vw);
-  }
-  :is(.j-captions, .j-steps) > li {
-    grid-area: 1 / 1;
-    align-self: end;
-    margin: 0;
-    pointer-events: none;
-  }
-  :is(.j-captions, .j-steps) > li[data-on] {
-    pointer-events: auto;
-  }
-  :is(.j-captions, .j-steps) > li > * {
-    opacity: 0;
-    transform: translateY(-1.6rem);
-    transition:
-      opacity 0.22s,
-      transform 0.22s ease-in;
-  }
-  :is(.j-captions, .j-steps) > li:not([data-on]) > * {
-    user-select: none;
-  }
-  :is(.j-captions, .j-steps) > li[data-on] > * {
-    opacity: 1;
-    transform: none;
-    transition:
-      opacity 0.5s,
-      transform 0.8s var(--ease-cinematic);
-    animation: j-rise 0.8s var(--ease-cinematic) backwards;
-  }
-  :is(.j-captions, .j-steps) > li[data-on] > :nth-child(2) {
-    animation-delay: 0.06s;
-  }
-  :is(.j-captions, .j-steps) > li[data-on] > :nth-child(n + 3) {
-    animation-delay: 0.12s;
-  }
-
-  .j-method {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-  .j-method-head {
-    opacity: 0;
-    transform: translateY(2rem);
-    transition:
-      opacity 0.6s,
-      transform 0.9s var(--ease-cinematic);
-  }
-  [data-act="method"][data-on] .j-method-head {
-    opacity: 1;
-    transform: none;
-  }
-  .j-method-head,
-  .j-steps {
-    width: min(34rem, 44vw);
-  }
-  .j-method-head h2 {
-    font-size: clamp(2rem, 3.6vw, 3.4rem);
-  }
-  .j-steps {
-    margin-top: 8svh;
-  }
-  .j-steps > li {
-    align-self: start;
-  }
-  .j-step-intro p {
-    font-size: clamp(1.15rem, 1.7vw, 1.6rem);
-    margin: 0;
-  }
-
-  .j-act .j-deck {
-    height: 100dvh;
-  }
-  .j-deck article {
-    position: absolute;
-    inset: 0;
-    will-change: transform;
-  }
-  /* Keep the first title clear of the floating navbar. */
-  .j-deck article:first-child {
-    padding-top: 76px;
-  }
-  .j-deck article:first-child > i {
-    top: 132px;
-  }
-
-  .j-manifesto {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-  .j-inks > * {
-    mix-blend-mode: screen;
-    will-change: transform;
-  }
-  .j-inks > span {
-    display: block;
-  }
-  .j-inks > :nth-child(1) {
-    color: #f00;
-  }
-  .j-inks > :nth-child(2) {
-    color: #0f0;
-  }
-  .j-inks > :nth-child(3) {
-    color: #00f;
-  }
-  .light .j-inks > * {
-    mix-blend-mode: multiply;
-  }
-  .light .j-inks > :nth-child(1) {
-    color: #0ff;
-  }
-  .light .j-inks > :nth-child(2) {
-    color: #f0f;
-  }
-  .light .j-inks > :nth-child(3) {
-    color: #ff0;
-  }
-
-  .j-meter {
-    position: fixed;
-    z-index: 40;
-    inset: auto 0 0;
-    display: block;
-    height: 3px;
-    background: var(--gradient-prism);
-    transform: scaleX(0);
-    transform-origin: left;
-    pointer-events: none;
-  }
-
-  @media (min-width: 1120px) {
-    .j-rail {
+@media (min-height: 480px) {
+  :where(html[data-motion]) {
+    .j-canvas {
       position: fixed;
-      z-index: 40;
-      top: 50%;
-      right: 0.75rem;
-      display: grid;
-      transform: translateY(-50%);
     }
-    .j-rail button {
-      position: relative;
-      display: grid;
-      place-items: center;
-      width: 2.25rem;
-      height: 2.25rem;
+    .journey[data-ready] .glass-fallback {
+      display: none;
     }
-    .j-rail button::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 9px;
-      background: var(--foreground);
-      box-shadow: 0 0 0 1px var(--background);
-      opacity: 0.5;
-      transition:
-        transform 0.4s var(--ease-cinematic),
-        opacity 0.3s;
+    .j-act {
+      height: calc(var(--length) * 1svh);
     }
-    .j-rail button[aria-current]::before {
-      transform: scaleY(3.6);
-      opacity: 1;
+    .j-act .j-stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      min-height: 0;
+      overflow: hidden;
+      overflow: clip;
     }
-    .j-rail span {
-      position: absolute;
-      right: 100%;
-      padding: 0.35rem 0.7rem;
-      border-radius: 99px;
-      background: var(--foreground);
-      color: var(--background);
-      font-size: 0.7rem;
-      white-space: nowrap;
-      opacity: 0;
-      transform: translateX(0.4rem);
+    /* Start each act exactly where the previous one lets go. */
+    .j-joined {
+      margin-top: -100svh;
       pointer-events: none;
-      transition:
-        opacity 0.2s,
-        transform 0.3s;
     }
-    .j-rail button:is(:hover, :focus-visible) span {
+    [data-act="hero"] {
+      --length: 260;
+    }
+    [data-act="inside"] {
+      --length: 460;
+    }
+    [data-act="worlds"] {
+      --length: calc(100 + 95 * var(--count));
+    }
+    [data-act="method"] {
+      --length: 560;
+    }
+    [data-act="services"] {
+      --length: 460;
+    }
+    [data-act="manifesto"] {
+      --length: 220;
+    }
+    [data-act="final"] {
+      --length: 170;
+    }
+
+    .j-beat,
+    .j-card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      opacity: 0;
+      transform: translate(-50%, -50%);
+      will-change: transform, opacity;
+    }
+    .j-beat {
+      width: min(88vw, 74rem);
+    }
+    .j-beat a {
+      pointer-events: auto;
+    }
+    .j-beat[data-hidden] a {
+      pointer-events: none;
+    }
+    .j-scatter span:nth-child(1) {
+      transform: translateX(calc(-9vw * var(--lit, 0)));
+    }
+    .j-scatter span:nth-child(2) {
+      transform: translateX(calc(9vw * var(--lit, 0)));
+    }
+    .j-scatter span:nth-child(3) {
+      transform: translateX(calc(-2vw * var(--lit, 0)));
+    }
+    .j-beat .refraction-in {
+      transform: scaleX(clamp(0, var(--lit, 0) * 2, 1));
+    }
+    .j-beat .refraction-out {
+      transform: scaleX(clamp(0, var(--lit, 0) * 2 - 1, 1));
+    }
+
+    .j-worlds {
+      display: block;
+    }
+    .j-world {
+      position: absolute;
+      inset: 0;
+      display: block;
+      visibility: hidden;
+    }
+    .j-world[data-near] {
+      visibility: visible;
+    }
+    .j-card {
+      box-shadow: 0 30px 80px -30px rgb(0 0 0 / 70%);
+    }
+    .j-card:not([data-hidden]) {
+      pointer-events: auto;
+    }
+    .j-card-1 {
+      width: min(48svh, 34vw);
+    }
+    .j-card-2 {
+      width: min(25svh, 17vw);
+    }
+    .j-card-3 {
+      width: min(27svh, 18vw);
+    }
+    .j-worlds-title {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .j-captions {
+      position: absolute;
+      z-index: 20;
+      display: grid;
+      left: max(1.5rem, calc((100vw - 77rem) / 2));
+      bottom: 9svh;
+      width: min(38rem, 44vw);
+    }
+    :is(.j-captions, .j-steps) > li {
+      grid-area: 1 / 1;
+      align-self: end;
+      margin: 0;
+      pointer-events: none;
+    }
+    :is(.j-captions, .j-steps) > li[data-on] {
+      pointer-events: auto;
+    }
+    :is(.j-captions, .j-steps) > li > * {
+      opacity: 0;
+      transform: translateY(-1.6rem);
+      transition:
+        opacity 0.22s,
+        transform 0.22s ease-in;
+    }
+    :is(.j-captions, .j-steps) > li:not([data-on]) > * {
+      user-select: none;
+    }
+    :is(.j-captions, .j-steps) > li[data-on] > * {
+      opacity: 1;
+      transform: none;
+      transition:
+        opacity 0.5s,
+        transform 0.8s var(--ease-cinematic);
+      animation: j-rise 0.8s var(--ease-cinematic) backwards;
+    }
+    :is(.j-captions, .j-steps) > li[data-on] > :nth-child(2) {
+      animation-delay: 0.06s;
+    }
+    :is(.j-captions, .j-steps) > li[data-on] > :nth-child(n + 3) {
+      animation-delay: 0.12s;
+    }
+
+    .j-method {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .j-method-head {
+      opacity: 0;
+      transform: translateY(2rem);
+      transition:
+        opacity 0.6s,
+        transform 0.9s var(--ease-cinematic);
+    }
+    [data-act="method"][data-on] .j-method-head {
       opacity: 1;
       transform: none;
     }
-  }
-
-  @media (max-width: 899px) {
-    .j-scatter span:nth-child(1) {
-      transform: translateX(calc(-5vw * var(--lit, 0)));
-    }
-    .j-scatter span:nth-child(2) {
-      transform: translateX(calc(5vw * var(--lit, 0)));
-    }
-    .j-card-1 {
-      width: min(64vw, 40svh);
-    }
-    .j-card-2 {
-      width: min(33vw, 21svh);
-    }
-    .j-card-3 {
-      width: min(36vw, 23svh);
-    }
-    .j-captions {
-      right: 1.5rem;
-      bottom: 6svh;
-      width: auto;
-    }
-    .j-captions h3 {
-      font-size: clamp(2.2rem, 10.5vw, 4rem);
-    }
-    .j-captions p {
-      margin-top: 0.5rem;
-      font-size: 0.9rem;
-    }
-    .j-captions .j-link {
-      margin-top: 0.5rem;
-    }
-    .j-method {
-      justify-content: space-between;
-      padding-block: 6.5rem 9svh;
-    }
     .j-method-head,
     .j-steps {
-      width: 100%;
+      width: min(34rem, 44vw);
     }
     .j-method-head h2 {
-      font-size: clamp(1.7rem, 7.4vw, 3rem);
-    }
-    .j-method-head .j-label {
-      margin-bottom: 0.5rem;
+      font-size: clamp(2rem, 3.6vw, 3.4rem);
     }
     .j-steps {
-      margin-top: 0;
+      margin-top: 8svh;
     }
     .j-steps > li {
-      align-self: end;
+      align-self: start;
     }
-  }
-  @media (max-height: 700px) {
-    .j-card-3 {
-      width: min(28vw, 17svh);
+    .j-step-intro p {
+      font-size: clamp(1.15rem, 1.7vw, 1.6rem);
+      margin: 0;
     }
-    .j-final {
-      padding-block: 5.5rem 1.5rem;
-      gap: 1rem;
+
+    .j-act .j-deck {
+      height: 100dvh;
     }
-    .j-final .optics {
-      width: min(36vw, 20svh);
+    .j-deck article {
+      position: absolute;
+      inset: 0;
+      will-change: transform;
     }
-    .j-final h2 {
-      font-size: clamp(2rem, 5vw, 3.4rem);
+    /* Keep the first title clear of the floating navbar. */
+    .j-deck article:first-child {
+      padding-top: 76px;
     }
-    .j-final-text {
-      margin-block: 1rem 1.25rem;
+    .j-deck article:first-child > i {
+      top: 132px;
     }
-  }
-  @media (min-width: 900px) and (min-height: 700px) {
-    .j-deck {
-      --strip: 72;
+
+    .j-manifesto {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
-    .j-deck header {
-      height: 72px;
+    .j-inks > * {
+      mix-blend-mode: screen;
+      will-change: transform;
     }
-    .j-deck h3 {
-      font-size: 2rem;
+    .j-inks > span {
+      display: block;
+    }
+    .j-inks > :nth-child(1) {
+      color: #f00;
+    }
+    .j-inks > :nth-child(2) {
+      color: #0f0;
+    }
+    .j-inks > :nth-child(3) {
+      color: #00f;
+    }
+    &.light .j-inks > * {
+      mix-blend-mode: multiply;
+    }
+    &.light .j-inks > :nth-child(1) {
+      color: #0ff;
+    }
+    &.light .j-inks > :nth-child(2) {
+      color: #f0f;
+    }
+    &.light .j-inks > :nth-child(3) {
+      color: #ff0;
+    }
+
+    .j-meter {
+      position: fixed;
+      z-index: 40;
+      inset: auto 0 0;
+      display: block;
+      height: 3px;
+      background: var(--gradient-prism);
+      transform: scaleX(0);
+      transform-origin: left;
+      pointer-events: none;
+    }
+
+    @media (min-width: 1120px) {
+      .j-rail {
+        position: fixed;
+        z-index: 40;
+        top: 50%;
+        right: 0.75rem;
+        display: grid;
+        transform: translateY(-50%);
+      }
+      .j-rail button {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 2.25rem;
+        height: 2.25rem;
+      }
+      .j-rail button::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 9px;
+        background: var(--foreground);
+        box-shadow: 0 0 0 1px var(--background);
+        opacity: 0.5;
+        transition:
+          transform 0.4s var(--ease-cinematic),
+          opacity 0.3s;
+      }
+      .j-rail button[aria-current]::before {
+        transform: scaleY(3.6);
+        opacity: 1;
+      }
+      .j-rail span {
+        position: absolute;
+        right: 100%;
+        padding: 0.35rem 0.7rem;
+        border-radius: 99px;
+        background: var(--foreground);
+        color: var(--background);
+        font-size: 0.7rem;
+        white-space: nowrap;
+        opacity: 0;
+        transform: translateX(0.4rem);
+        pointer-events: none;
+        transition:
+          opacity 0.2s,
+          transform 0.3s;
+      }
+      .j-rail button:is(:hover, :focus-visible) span {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media (max-width: 899px) {
+      .j-scatter span:nth-child(1) {
+        transform: translateX(calc(-5vw * var(--lit, 0)));
+      }
+      .j-scatter span:nth-child(2) {
+        transform: translateX(calc(5vw * var(--lit, 0)));
+      }
+      .j-card-1 {
+        width: min(64vw, 40svh);
+      }
+      .j-card-2 {
+        width: min(33vw, 21svh);
+      }
+      .j-card-3 {
+        width: min(36vw, 23svh);
+      }
+      .j-captions {
+        right: 1.5rem;
+        bottom: 6svh;
+        width: auto;
+      }
+      .j-captions h3 {
+        font-size: clamp(2.2rem, 10.5vw, 4rem);
+      }
+      .j-captions p {
+        margin-top: 0.5rem;
+        font-size: 0.9rem;
+      }
+      .j-captions .j-link {
+        margin-top: 0.5rem;
+      }
+      .j-method {
+        justify-content: space-between;
+        padding-block: 6.5rem 9svh;
+      }
+      .j-method-head,
+      .j-steps {
+        width: 100%;
+      }
+      .j-method-head h2 {
+        font-size: clamp(1.7rem, 7.4vw, 3rem);
+      }
+      .j-method-head .j-label {
+        margin-bottom: 0.5rem;
+      }
+      .j-steps {
+        margin-top: 0;
+      }
+      .j-steps > li {
+        align-self: end;
+      }
+    }
+    @media (max-height: 700px) {
+      .j-card-3 {
+        width: min(28vw, 17svh);
+      }
+      .j-final {
+        padding-block: 5.5rem 1.5rem;
+        gap: 1rem;
+      }
+      .j-final .optics {
+        width: min(36vw, 20svh);
+      }
+      .j-final h2 {
+        font-size: clamp(2rem, 5vw, 3.4rem);
+      }
+      .j-final-text {
+        margin-block: 1rem 1.25rem;
+      }
+    }
+    @media (min-width: 900px) and (min-height: 700px) {
+      .j-deck {
+        --strip: 72;
+      }
+      .j-deck header {
+        height: 72px;
+      }
+      .j-deck h3 {
+        font-size: 2rem;
+      }
     }
   }
 }

@@ -113,83 +113,85 @@
   font-size: 0.85rem;
 }
 
-@media (prefers-reduced-motion: no-preference) and (min-height: 480px) {
-  .f-stage {
-    position: sticky;
-    inset: 0 0 auto;
-    height: 100vh;
-    height: 100lvh;
-    margin-bottom: -100vh;
-    margin-bottom: -100lvh;
-    background: var(--background);
-  }
-  .f-run {
-    height: 290svh;
-  }
-  .f-content {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    min-height: 100svh;
-  }
-  .f-world {
-    clip-path: circle(0);
-    will-change: clip-path;
-  }
-  .f-row {
-    opacity: 1;
-    will-change: transform;
-  }
-  .f-flash {
-    position: absolute;
-    inset: 0;
-    display: block;
-    background: var(--foreground);
-  }
-
-  /* Same proportions as logo.svg: PRISMO, star, LAB. */
-  .f-logo {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding-inline: max(1.5rem, calc((100vw - 77rem) / 2));
-  }
-  .f-logo img {
-    min-width: 0;
-    height: auto;
-    will-change: transform;
-  }
-  .f-prismo {
-    width: 57.6%;
-  }
-  .f-lab {
-    width: 29.4%;
-  }
-  .f-slot {
-    flex: none;
-    width: 4.5%;
-    aspect-ratio: 1;
-    margin-inline: 4.25%;
-  }
-  .light .f-logo img {
-    filter: brightness(0);
-  }
-
-  @media (max-aspect-ratio: 1) {
-    .f-logo {
+@media (min-height: 480px) {
+  :where(html[data-motion]) {
+    .f-stage {
+      position: sticky;
+      inset: 0 0 auto;
+      height: 100vh;
+      height: 100lvh;
+      margin-bottom: -100vh;
+      margin-bottom: -100lvh;
+      background: var(--background);
+    }
+    .f-run {
+      height: 290svh;
+    }
+    .f-content {
+      display: flex;
       flex-direction: column;
+      justify-content: flex-end;
+      min-height: 100svh;
+    }
+    .f-world {
+      clip-path: circle(0);
+      will-change: clip-path;
+    }
+    .f-row {
+      opacity: 1;
+      will-change: transform;
+    }
+    .f-flash {
+      position: absolute;
+      inset: 0;
+      display: block;
+      background: var(--foreground);
+    }
+
+    /* Same proportions as logo.svg: PRISMO, star, LAB. */
+    .f-logo {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-inline: max(1.5rem, calc((100vw - 77rem) / 2));
+    }
+    .f-logo img {
+      min-width: 0;
+      height: auto;
+      will-change: transform;
     }
     .f-prismo {
-      width: 100%;
+      width: 57.6%;
     }
     .f-lab {
-      width: 51%;
+      width: 29.4%;
     }
     .f-slot {
-      width: 15%;
-      margin: 9% 0;
+      flex: none;
+      width: 4.5%;
+      aspect-ratio: 1;
+      margin-inline: 4.25%;
+    }
+    &.light .f-logo img {
+      filter: brightness(0);
+    }
+
+    @media (max-aspect-ratio: 1) {
+      .f-logo {
+        flex-direction: column;
+      }
+      .f-prismo {
+        width: 100%;
+      }
+      .f-lab {
+        width: 51%;
+      }
+      .f-slot {
+        width: 15%;
+        margin: 9% 0;
+      }
     }
   }
 }

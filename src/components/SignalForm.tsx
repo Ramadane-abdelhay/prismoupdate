@@ -1,3 +1,4 @@
+import { calmQuery } from "../lib/motion";
 import { useRef, useState, type FormEvent } from "react";
 import { Mail, MessageCircle } from "lucide-react";
 import { GlassStar } from "./GlassStar";
@@ -57,7 +58,7 @@ export function SignalForm() {
     if (busy.current) return;
     const button = (event.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
     const message = compose(button?.value === "email" ? "email" : "whatsapp");
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const still = calmQuery().matches;
     busy.current = true;
     setBeam(true);
     setCopied(false);

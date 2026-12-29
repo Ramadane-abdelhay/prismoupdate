@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import { Instagram, Linkedin } from "lucide-react";
+import { MotionButton } from "./MotionButton";
 
 function WhatsAppIcon({ size = 16 }: { size?: number }) {
   return (
@@ -118,6 +119,7 @@ export function Footer() {
         <p className="f-legal">
           &copy; 2026 Prismo Lab. Built for brands that want to be remembered.
         </p>
+        <MotionButton />
       </div>
     </footer>
   );

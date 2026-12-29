@@ -1,0 +1,37 @@
+/* The "Play animations" button, for devices that ask for less motion. */
+.m-button {
+  display: none;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.m-button .star-mask {
+  width: 0.95rem;
+}
+.m-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+html[data-reduced] .m-button {
+  display: inline-flex;
+}
+html[data-motion] .m-play,
+html:not([data-motion]) .m-stop {
+  display: none;
+}
+.m-hero {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 50%;
+  padding-inline: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+html[data-motion] .m-hero,
+html[data-reduced]:not([data-motion]) .j-cue {
+  display: none;
+}

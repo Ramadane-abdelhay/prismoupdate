@@ -1,3 +1,4 @@
+import { calmQuery } from "../lib/motion";
 import { useEffect, useRef } from "react";
 import { loadStarPath } from "../lib/star";
 
@@ -18,7 +19,7 @@ export function GlassStar({ colors, burst }: { colors: boolean[]; burst: boolean
     const el = canvas.current!;
     const live = input.current;
     const box = el.parentElement!;
-    const calm = matchMedia("(prefers-reduced-motion: reduce)");
+    const calm = calmQuery();
     const fill: Fill = [0, 0, 0, 0];
     let stage: ReturnType<typeof import("./journey/stage").createStage> = null;
     let frame = 0;

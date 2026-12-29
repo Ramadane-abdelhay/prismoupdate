@@ -6,6 +6,7 @@
 @import "./nav.css";
 @import "./contact.css";
 @import "./about.css";
+@import "./motion.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -502,7 +503,7 @@ html.light {
       transform: translateX(0) scale(1) rotate(0deg);
     }
   }
-  @media (prefers-reduced-motion: reduce) {
+  :where(html:not([data-motion])) {
     .signal-label-symbol {
       opacity: 1;
       transform: none;

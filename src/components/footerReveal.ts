@@ -1,7 +1,5 @@
+import { liveQuery } from "../lib/motion";
 import { loadStarPath, sampleOutline, type Point } from "../lib/star";
-
-// Keep in step with the media query in footer.css.
-const LIVE = "(prefers-reduced-motion: no-preference) and (min-height: 480px)";
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -21,7 +19,7 @@ export function startFooterReveal(footer: HTMLElement) {
   const world = one(".f-world");
   const flash = one(".f-flash");
   const rows = Array.from(footer.querySelectorAll<HTMLElement>(".f-row"));
-  const query = matchMedia(LIVE);
+  const query = liveQuery();
 
   let outline: Point[] = [];
   let frame = 0;

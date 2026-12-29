@@ -343,7 +343,7 @@
     top: calc(50vh - 8.5rem);
   }
 }
-@media (prefers-reduced-motion: reduce) {
+:where(html:not([data-motion])) {
   .s-star,
   .s-star span {
     transition-duration: 0s;

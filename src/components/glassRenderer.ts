@@ -1,3 +1,4 @@
+import { calmQuery } from "../lib/motion";
 const vertex = `#version 300 es
 in vec3 position;
 in vec3 normal;
@@ -119,7 +120,7 @@ export function mountGlass(canvas: HTMLCanvasElement, path: SVGPathElement) {
   gl.enable(gl.CULL_FACE);
   gl.enable(gl.BLEND);
   gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const reduced = calmQuery();
   let frame = 0, visible = false, time = 0, last = 0;
   let x = 0, y = 0, targetX = 0, targetY = 0;
   function draw(now: number) {

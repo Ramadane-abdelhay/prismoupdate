@@ -16,6 +16,7 @@ import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import { LivingSignal, SectionSignalObserver } from "../components/LivingSignal";
 import { Preloader } from "../components/Preloader";
+import { motionScript } from "../lib/motion";
 
 function NotFoundComponent() {
   return (
@@ -98,6 +99,7 @@ function RootShell({ children }: { children: ReactNode }) {
               "try{var t=localStorage.getItem('prismo-theme');document.documentElement.classList.toggle('light',t==='light');document.documentElement.classList.toggle('dark',t!=='light')}catch(e){}",
           }}
         />
+        <script dangerouslySetInnerHTML={{ __html: motionScript }} />
         <HeadContent />
       </head>
       <body>

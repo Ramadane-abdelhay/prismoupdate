@@ -1,3 +1,4 @@
+import { calmQuery } from "../../lib/motion";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { starPolygon } from "../../lib/star";
 
@@ -18,7 +19,7 @@ export function LensPhoto({ image, alt }: { image: string; alt: string }) {
   useEffect(() => {
     const box = frame.current!;
     const state = live.current;
-    const calm = matchMedia("(prefers-reduced-motion: reduce)");
+    const calm = calmQuery();
     let raf = 0;
     let last = 0;
     let time = 0;
