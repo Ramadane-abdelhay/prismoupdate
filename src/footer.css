@@ -113,7 +113,7 @@
   font-size: 0.85rem;
 }
 
-@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-height: 480px) {
+@media (prefers-reduced-motion: no-preference) and (min-height: 480px) {
   .f-stage {
     position: sticky;
     inset: 0 0 auto;

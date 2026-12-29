@@ -1,0 +1,168 @@
+/* About page: calm on purpose. One portrait, a few words, one thing to play with. */
+.about {
+  display: grid;
+  gap: clamp(7rem, 20vh, 12rem);
+  padding: clamp(7.5rem, 17vh, 10rem) max(1.5rem, calc((100vw - 72rem) / 2))
+    clamp(7rem, 20vh, 12rem);
+  background: var(--background);
+}
+.about > * {
+  min-width: 0;
+}
+.about h2 {
+  max-width: 20ch;
+  font: 400 clamp(2.1rem, 4.6vw, 4rem) / 1.08 var(--font-display);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.about :is(a, button):focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 4px;
+}
+
+.a-intro {
+  display: grid;
+  gap: 2.25rem;
+}
+.a-intro h1 {
+  font: 400 clamp(3.6rem, 9.5vw, 8.5rem) / 0.95 var(--font-display);
+  letter-spacing: -0.05em;
+}
+.a-intro h1 span {
+  display: block;
+  width: fit-content;
+  padding: 0 0.08em 0.08em 0;
+}
+.a-intro img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 1.5rem;
+}
+.a-story {
+  max-width: 34rem;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: color-mix(in srgb, var(--foreground) 78%, transparent);
+}
+.a-story p:first-child {
+  margin-bottom: 1.1rem;
+  font: 400 clamp(1.5rem, 2.3vw, 2rem) / 1.25 var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--foreground);
+}
+@media (min-width: 800px) {
+  .a-intro {
+    grid-template-columns: minmax(0, 1fr) min(38%, 27rem);
+    grid-template-rows: 1fr auto;
+    gap: 2rem clamp(2.5rem, 6vw, 6rem);
+  }
+  .a-intro img {
+    grid-area: 1 / 2 / span 2;
+  }
+}
+
+.about h2 > .a-plain,
+.about h2 > .a-plain + span {
+  display: block;
+}
+.a-plain {
+  color: var(--muted-foreground);
+}
+.a-lens {
+  position: relative;
+  height: min(70svh, 40rem);
+  margin-top: 2.5rem;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  background: #777;
+  cursor: none;
+  touch-action: pan-y;
+  user-select: none;
+}
+.a-lens img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.a-grey {
+  filter: grayscale(1) contrast(0.8) brightness(0.72);
+}
+.a-color {
+  position: absolute;
+  inset: 0;
+  clip-path: circle(28% at 50% 50%);
+  will-change: clip-path;
+}
+.a-ring {
+  position: absolute;
+  top: -110px;
+  left: -110px;
+  width: 220px;
+  height: 220px;
+  overflow: visible;
+  pointer-events: none;
+}
+.a-ring polygon {
+  fill: none;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.a-lens-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.1rem;
+  color: var(--muted-foreground);
+}
+.a-all {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  color: var(--foreground);
+  text-decoration: underline transparent;
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+  transition: text-decoration-color 0.25s;
+}
+.a-all:hover {
+  text-decoration-color: currentColor;
+}
+.a-all .star-mask {
+  width: 0.95rem;
+}
+@media (max-width: 639px) {
+  .a-lens {
+    height: 58svh;
+  }
+}
+
+.a-steps {
+  display: grid;
+  gap: 2.25rem clamp(2rem, 5vw, 4.5rem);
+  margin-top: clamp(2.5rem, 7vh, 4.5rem);
+}
+.a-steps h3 {
+  font: 400 1.6rem/1.2 var(--font-display);
+  letter-spacing: -0.025em;
+}
+.a-steps p {
+  max-width: 36ch;
+  margin-top: 0.7rem;
+  line-height: 1.65;
+  color: color-mix(in srgb, var(--foreground) 74%, transparent);
+}
+@media (min-width: 800px) {
+  .a-steps {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.a-end .j-button {
+  margin-top: 2.5rem;
+}

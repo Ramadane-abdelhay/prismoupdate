@@ -439,7 +439,7 @@
 }
 
 /* ------------------------------------------------------------------------- */
-@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-height: 480px) {
+@media (prefers-reduced-motion: no-preference) and (min-height: 480px) {
   .j-canvas {
     position: fixed;
   }

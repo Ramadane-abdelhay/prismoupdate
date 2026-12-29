@@ -34,12 +34,18 @@ const CORNERS: Point[] = [
     .map(([x, y]): Point => [x, -y]),
 ];
 
-/** The logo star as a CSS polygon, so the browser can animate between two of them. */
-export function starPolygon(x: number, y: number, radius: number, turn = 0) {
+/** The sixteen corners of the logo star, placed, sized and turned. */
+export function starPoints(x: number, y: number, radius: number, turn = 0): Point[] {
   const c = Math.cos(turn) * radius;
   const s = Math.sin(turn) * radius;
-  const points = CORNERS.map(
-    ([px, py]) => `${(x + px * c - py * s).toFixed(1)}px ${(y + px * s + py * c).toFixed(1)}px`,
-  );
-  return `polygon(${points.join(",")})`;
+  return CORNERS.map(([px, py]) => [x + px * c - py * s, y + px * s + py * c]);
+}
+
+export function polygon(points: Point[]) {
+  return `polygon(${points.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(",")})`;
+}
+
+/** The logo star as a CSS polygon, so the browser can animate between two of them. */
+export function starPolygon(x: number, y: number, radius: number, turn = 0) {
+  return polygon(starPoints(x, y, radius, turn));
 }

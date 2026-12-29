@@ -5,6 +5,7 @@
 @import "./footer.css";
 @import "./nav.css";
 @import "./contact.css";
+@import "./about.css";
 
 @custom-variant dark (&:is(.dark *));
 

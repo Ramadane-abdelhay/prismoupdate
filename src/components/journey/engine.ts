@@ -3,8 +3,7 @@ import { createStage, type StageState } from "./stage";
 
 // Keep in step with the media query in journey.css. Everyone else (reduced
 // motion, phones held sideways) gets the same content as a normal page.
-const LIVE =
-  "(prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-height: 480px)";
+const LIVE = "(prefers-reduced-motion: no-preference) and (min-height: 480px)";
 
 type Stage = NonNullable<ReturnType<typeof createStage>>;
 type Section = { el: HTMLElement; top: number; run: number };

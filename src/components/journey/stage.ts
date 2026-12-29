@@ -322,7 +322,12 @@ function particleMesh(points: Point[], count: number) {
   return new Float32Array(data);
 }
 
-export function createStage(canvas: HTMLCanvasElement, path: SVGPathElement, small: boolean, starOnly = false) {
+export function createStage(
+  canvas: HTMLCanvasElement,
+  path: SVGPathElement,
+  small: boolean,
+  starOnly = false,
+) {
   const context = canvas.getContext("webgl2", {
     alpha: true,
     antialias: true,
@@ -386,23 +391,22 @@ export function createStage(canvas: HTMLCanvasElement, path: SVGPathElement, sma
     ["position", 3],
     ["normal", 3],
   ]);
-  const tunnel = starOnly ? null : build(tunnelVertex, flatFragment, ringMesh(coarse), [["position", 3]]);
-  const glow = starOnly ? null : build(glowVertex, glowFragment, new Float32Array([-1, -1, 3, -1, -1, 3]), [
-    ["position", 2],
-  ]);
-  const particles = starOnly ? null : build(
-    particleVertex,
-    particleFragment,
-    particleMesh(fine, small ? 1100 : 2000),
-    [
-      ["a0", 3],
-      ["a1", 3],
-      ["a2", 3],
-      ["a3", 3],
-      ["a4", 3],
-      ["scatter", 4],
-    ],
-  );
+  const tunnel = starOnly
+    ? null
+    : build(tunnelVertex, flatFragment, ringMesh(coarse), [["position", 3]]);
+  const glow = starOnly
+    ? null
+    : build(glowVertex, glowFragment, new Float32Array([-1, -1, 3, -1, -1, 3]), [["position", 2]]);
+  const particles = starOnly
+    ? null
+    : build(particleVertex, particleFragment, particleMesh(fine, small ? 1100 : 2000), [
+        ["a0", 3],
+        ["a1", 3],
+        ["a2", 3],
+        ["a3", 3],
+        ["a4", 3],
+        ["scatter", 4],
+      ]);
 
   gl.frontFace(gl.CW);
   gl.enable(gl.BLEND);

@@ -1,8 +1,7 @@
 import { loadStarPath, sampleOutline, type Point } from "../lib/star";
 
 // Keep in step with the media query in footer.css.
-const LIVE =
-  "(prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-height: 480px)";
+const LIVE = "(prefers-reduced-motion: no-preference) and (min-height: 480px)";
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
