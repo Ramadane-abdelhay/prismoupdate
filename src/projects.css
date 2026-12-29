@@ -1,0 +1,222 @@
+/* Projects page. As a normal page: a title and a grid of all projects. The block
+   at the end adds the flight through the photos (components/projects/flight.ts). */
+.work {
+  --side: max(1.5rem, calc((100vw - 77rem) / 2));
+  position: relative;
+  background: var(--background);
+}
+.work :is(h1, h2) {
+  font: 400 clamp(2.6rem, 7vw, 6.4rem) / 1 var(--font-display);
+  letter-spacing: -0.045em;
+}
+.work .w-title {
+  padding: 9rem var(--side) 2rem;
+  font-size: clamp(4rem, 11vw, 11rem);
+  text-align: center;
+}
+.w-title span {
+  padding: 0 0.06em 0.1em 0;
+}
+.work a:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 4px;
+}
+:is(.w-space, .w-star, .w-cue, .w-notes, .w-end) {
+  display: none;
+}
+
+.w-all {
+  position: relative;
+  padding: clamp(5rem, 14vh, 9rem) var(--side) clamp(6rem, 18vh, 11rem);
+}
+.w-all ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem 0.6rem;
+  margin-top: clamp(2rem, 5vh, 3.5rem);
+}
+.w-all li a {
+  display: grid;
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+.w-thumb {
+  display: block;
+  margin-bottom: 0.6rem;
+  overflow: hidden;
+  border-radius: 0.7rem;
+}
+.w-thumb img {
+  width: 100%;
+  height: auto;
+  transition: transform 0.7s var(--ease-cinematic);
+}
+.w-all a:hover img {
+  transform: scale(1.05);
+}
+.w-kind {
+  color: var(--muted-foreground);
+}
+@media (min-width: 900px) {
+  .w-all ul {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2.25rem 1.1rem;
+  }
+  .w-all li a {
+    font-size: 1rem;
+  }
+}
+
+@media (min-height: 480px) {
+  :where(html[data-motion]) {
+    .w-flight {
+      height: 1250svh;
+    }
+    .w-stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      overflow: hidden;
+      overflow: clip;
+    }
+    .w-space {
+      display: block;
+    }
+    .w-card {
+      --w: min(36vw, 54svh);
+      position: absolute;
+      top: calc(50% - var(--w) * 0.611);
+      left: calc(50% - var(--w) / 2);
+      width: var(--w);
+      aspect-ratio: 9 / 11;
+      overflow: hidden;
+      border-radius: 1rem;
+      will-change: transform, opacity;
+    }
+    .w-card:not([style*="visib"]) {
+      visibility: hidden;
+    }
+    .w-logo {
+      --w: min(17vw, 26svh);
+      border-radius: 0.6rem;
+    }
+    .w-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .work .w-title {
+      position: absolute;
+      z-index: 110;
+      inset: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-content: center;
+      justify-content: center;
+      column-gap: 0.22em;
+      padding: 0 1rem;
+      pointer-events: none;
+    }
+    .w-cue {
+      position: absolute;
+      z-index: 110;
+      bottom: 1.5rem;
+      left: 50%;
+      display: block;
+      width: max-content;
+      padding: 0.75rem;
+      font-size: 0.95rem;
+      text-decoration: underline;
+      text-underline-offset: 0.35em;
+      transform: translateX(-50%);
+    }
+
+    /* The words stay in one place, on a soft shade, while everything flies by. */
+    .w-notes {
+      position: absolute;
+      z-index: 105;
+      inset: auto 0 0;
+      display: block;
+      height: 46%;
+      background: linear-gradient(
+        transparent,
+        color-mix(in srgb, var(--background) 88%, transparent) 78%
+      );
+      pointer-events: none;
+    }
+    .w-note {
+      position: absolute;
+      inset: auto var(--side) clamp(1.5rem, 6svh, 3.5rem);
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(1rem);
+      transition:
+        opacity 0.3s,
+        transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s 0.3s;
+    }
+    .w-note[data-on] {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+      transition-delay: 0s;
+    }
+    .w-note strong {
+      display: block;
+      margin-block: 0.3rem 0.5rem;
+      font: 400 clamp(2.5rem, 6vw, 5.6rem) / 0.98 var(--font-display);
+      letter-spacing: -0.045em;
+    }
+    .w-note a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 2.75rem;
+      text-decoration: underline;
+      text-underline-offset: 0.35em;
+    }
+    .w-note[data-on] a {
+      pointer-events: auto;
+    }
+
+    /* The light at the end. */
+    .w-star {
+      position: absolute;
+      z-index: 60;
+      top: calc(38% - min(26vw, 17svh));
+      left: calc(50% - min(26vw, 17svh));
+      display: block;
+      width: min(52vw, 34svh);
+      opacity: 0;
+    }
+    .w-end {
+      position: absolute;
+      z-index: 111;
+      inset: 62% 1.5rem auto;
+      display: grid;
+      justify-items: center;
+      gap: 1.75rem;
+      text-align: center;
+    }
+    .w-end:not([style]) {
+      visibility: hidden;
+    }
+
+    @media (max-aspect-ratio: 1) {
+      .work .w-title {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: center;
+        font-size: 21vw;
+        line-height: 0.95;
+      }
+      .w-card {
+        --w: min(70vw, 50svh);
+      }
+      .w-logo {
+        --w: min(32vw, 24svh);
+      }
+    }
+  }
+}
