@@ -206,20 +206,22 @@ function About() {
       </section>
 
       {/* 6. The end */}
-      <section className="a-end">
-        <Picture
-          name="about/dusk"
-          widths={[900, 1440]}
-          sizes="(max-aspect-ratio: 3/4) 75vh, 100vw"
-          alt="A surfer standing on the rocks at dusk with a board on their head"
-        />
-        <div>
-          <h2 className="a-heading">What do you want people to feel?</h2>
-          <Link to="/contact">
-            Tell me <ArrowUpRight size={18} aria-hidden="true" />
-          </Link>
-        </div>
-      </section>
+      <div className="end-hold">
+        <section className="a-end">
+          <Picture
+            name="about/dusk"
+            widths={[900, 1440]}
+            sizes="(max-aspect-ratio: 3/4) 75vh, 100vw"
+            alt="A surfer standing on the rocks at dusk with a board on their head"
+          />
+          <div>
+            <h2 className="a-heading">What do you want people to feel?</h2>
+            <Link to="/contact">
+              Tell me <ArrowUpRight size={18} aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
+      </div>
     </div>
   );
 }

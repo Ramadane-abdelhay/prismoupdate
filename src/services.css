@@ -108,6 +108,11 @@
 
 @media (min-height: 480px) {
   :where(html[data-motion]) {
+    .v-steps {
+      display: grid;
+      align-content: center;
+      justify-items: start;
+    }
     .p-prism {
       height: 900svh;
     }

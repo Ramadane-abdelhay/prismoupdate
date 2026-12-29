@@ -639,3 +639,17 @@ html.light {
 @media (max-width: 360px), (min-width: 768px) and (max-width: 950px) {
   .refraction-row { grid-template-columns: 1fr 39% 1fr; font-size: .94rem; }
 }
+
+/* The last part of a page stands still for a short extra scroll before the footer. */
+@media (min-height: 480px) {
+  :where(html[data-motion]) .end-hold::before {
+    content: "";
+    display: block;
+    height: 27svh;
+  }
+  :where(html[data-motion]) .end-hold > section {
+    position: sticky;
+    bottom: 0;
+    min-height: 100lvh;
+  }
+}

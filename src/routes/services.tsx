@@ -135,20 +135,22 @@ function Services() {
         </div>
       </section>
 
-      <section className="v-steps">
-        <h2>From spark to system.</h2>
-        <ol>
-          {steps.map(({ title, body }) => (
-            <li key={title}>
-              <h3>{title}</h3>
-              <p>{body}</p>
-            </li>
-          ))}
-        </ol>
-        <Link to="/contact" className="j-button j-button-solid">
-          Start a project <ArrowUpRight size={16} aria-hidden />
-        </Link>
-      </section>
+      <div className="end-hold">
+        <section className="v-steps">
+          <h2>From spark to system.</h2>
+          <ol>
+            {steps.map(({ title, body }) => (
+              <li key={title}>
+                <h3>{title}</h3>
+                <p>{body}</p>
+              </li>
+            ))}
+          </ol>
+          <Link to="/contact" className="j-button j-button-solid">
+            Start a project <ArrowUpRight size={16} aria-hidden />
+          </Link>
+        </section>
+      </div>
     </div>
   );
 }
