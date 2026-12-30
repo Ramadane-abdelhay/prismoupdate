@@ -1,6 +1,18 @@
-/* The "Play animations" button, for devices that ask for less motion. */
-.m-button {
+/* The animations can be turned off in the menu and in the footer. Then nothing moves. */
+html:not([data-motion]) :is(*, ::before, ::after) {
+  animation: none !important;
+}
+html:not([data-motion]) [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+html:not([data-motion]) .theme-transition,
+html:not([data-motion]) .j-cue {
   display: none;
+}
+
+.m-button {
+  display: inline-flex;
   align-items: center;
   gap: 0.6rem;
   min-height: 2.75rem;
@@ -14,14 +26,13 @@
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
-html[data-reduced] .m-button {
-  display: inline-flex;
-}
 html[data-motion] .m-play,
 html:not([data-motion]) .m-stop {
   display: none;
 }
+/* The large one, only for devices that ask for less motion: they may not know why. */
 .m-hero {
+  display: none;
   position: absolute;
   bottom: 0.75rem;
   left: 50%;
@@ -54,7 +65,6 @@ html:not([data-motion]) .m-stop {
 .m-hero:active {
   transform: translateX(-50%) scale(0.97);
 }
-html[data-motion] .m-hero,
-html[data-reduced]:not([data-motion]) .j-cue {
-  display: none;
+html[data-reduced]:not([data-motion]) .m-hero {
+  display: inline-flex;
 }

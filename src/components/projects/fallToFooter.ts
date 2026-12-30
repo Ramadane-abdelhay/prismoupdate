@@ -5,11 +5,15 @@ import type { Scene } from "../../lib/scenes";
  * Between the next project and the footer: the photo in the title turns into the star,
  * the star falls into the space in the logo, and from there it opens the footer.
  */
-export function fallToFooter(root: HTMLElement): Scene {
-  const stage = root.querySelector<HTMLElement>(".c-show-stage")!;
-  const next = root.querySelector<HTMLElement>(".c-next")!;
-  const slot = root.querySelector<HTMLElement>(".c-next .c-slot")!;
-  const photo = slot.querySelector<HTMLElement>("img")!;
+export function fallToFooter(
+  root: HTMLElement,
+  // The last screen of the page, what is in it, and the thing that turns into the star.
+  [lastScreen, content, place] = [".c-show-stage", ".c-next", ".c-next .c-slot"],
+): Scene {
+  const stage = root.querySelector<HTMLElement>(lastScreen)!;
+  const next = root.querySelector<HTMLElement>(content)!;
+  const slot = root.querySelector<HTMLElement>(place)!;
+  const photo = slot.firstElementChild as HTMLElement;
   const fall = root.querySelector<HTMLElement>(".c-fall")!;
   const star = fall.querySelector<HTMLElement>(".star-mask")!;
   const footer = document.querySelector<HTMLElement>(".f-root");

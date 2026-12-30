@@ -145,6 +145,44 @@
 .n-menu-end > a {
   padding-block: 0.6rem;
 }
+.n-switches {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.n-animations {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+.n-track {
+  display: flex;
+  width: 3.5rem;
+  height: 2rem;
+  padding: 0.3rem;
+  border: 1px solid #090b12;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 25%);
+}
+.n-track .star-mask {
+  height: 100%;
+  opacity: 0.55;
+  transition:
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s;
+}
+.n-animations[aria-checked="true"] .n-track {
+  background: #090b12;
+  color: #fff;
+}
+.n-animations[aria-checked="true"] .star-mask {
+  opacity: 1;
+  transform: translateX(1.5rem) rotate(180deg);
+}
 .n-menu .theme-switch {
   border-color: #090b12 !important;
   background: rgb(255 255 255 / 25%) !important;
@@ -221,6 +259,22 @@
     align-items: center;
     gap: 0.75rem;
   }
+  .n-motion {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid color-mix(in srgb, var(--foreground) 22%, transparent);
+    border-radius: 99px;
+    cursor: pointer;
+    transition:
+      background-color 0.25s,
+      color 0.25s;
+  }
+  .n-motion:hover {
+    background: var(--foreground);
+    color: var(--background);
+  }
   .n-cta {
     padding: 0.75rem 1rem;
     border: 1px solid color-mix(in srgb, var(--foreground) 22%, transparent);
@@ -285,6 +339,13 @@
   .n-toggle-star {
     transition-duration: 0s;
     transition-delay: 0s !important;
+  }
+}
+
+/* No room for everything between these widths; Contact is in the links. */
+@media (min-width: 1120px) and (max-width: 1239px) {
+  .n-cta {
+    display: none;
   }
 }
 

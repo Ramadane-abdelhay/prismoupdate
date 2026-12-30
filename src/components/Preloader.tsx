@@ -43,7 +43,7 @@ export function Preloader() {
     };
     const loaded = () => timers.push(window.setTimeout(leave, wait(SHORTEST)));
 
-    timers.push(window.setTimeout(leave, Math.max(600, wait(LONGEST))));
+    timers.push(window.setTimeout(leave, Math.max(200, wait(LONGEST))));
     if (document.readyState === "complete") loaded();
     else window.addEventListener("load", loaded, { once: true });
 

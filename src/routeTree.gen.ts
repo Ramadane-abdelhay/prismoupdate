@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as Services2RouteImport } from './routes/services2'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as Contact2RouteImport } from './routes/contact2'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
@@ -30,6 +31,11 @@ const ServicesRoute = ServicesRouteImport.update({
 const ProjectsRoute = ProjectsRouteImport.update({
   id: '/projects',
   path: '/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Contact2Route = Contact2RouteImport.update({
+  id: '/contact2',
+  path: '/contact2',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -57,6 +63,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/contact2': typeof Contact2Route
   '/projects': typeof ProjectsRouteWithChildren
   '/services': typeof ServicesRoute
   '/services2': typeof Services2Route
@@ -66,6 +73,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/contact2': typeof Contact2Route
   '/projects': typeof ProjectsRouteWithChildren
   '/services': typeof ServicesRoute
   '/services2': typeof Services2Route
@@ -76,6 +84,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/contact2': typeof Contact2Route
   '/projects': typeof ProjectsRouteWithChildren
   '/services': typeof ServicesRoute
   '/services2': typeof Services2Route
@@ -87,6 +96,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/contact2'
     | '/projects'
     | '/services'
     | '/services2'
@@ -96,6 +106,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/contact2'
     | '/projects'
     | '/services'
     | '/services2'
@@ -105,6 +116,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/contact2'
     | '/projects'
     | '/services'
     | '/services2'
@@ -115,6 +127,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
+  Contact2Route: typeof Contact2Route
   ProjectsRoute: typeof ProjectsRouteWithChildren
   ServicesRoute: typeof ServicesRoute
   Services2Route: typeof Services2Route
@@ -141,6 +154,13 @@ declare module '@tanstack/react-router' {
       path: '/projects'
       fullPath: '/projects'
       preLoaderRoute: typeof ProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact2': {
+      id: '/contact2'
+      path: '/contact2'
+      fullPath: '/contact2'
+      preLoaderRoute: typeof Contact2RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -190,6 +210,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
+  Contact2Route: Contact2Route,
   ProjectsRoute: ProjectsRouteWithChildren,
   ServicesRoute: ServicesRoute,
   Services2Route: Services2Route,

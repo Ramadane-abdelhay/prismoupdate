@@ -298,7 +298,8 @@
     }
 
     .c-show {
-      height: calc((var(--length) + 1) * 100svh);
+      /* A finger swipes much further than a wheel: on a phone the next project waits longer. */
+      height: calc((var(--length) + 1 + var(--wait, 0)) * 100svh);
       margin-top: -20svh;
     }
     .c-show-stage {
@@ -468,6 +469,9 @@
 
     /* One picture in two halves is larger than a phone: it slides by. */
     @media (max-aspect-ratio: 1) {
+      .c-show {
+        --wait: 0.8;
+      }
       .c-card[data-joined] figure {
         --w: min(200vw - 4 * var(--side), 76svh * var(--ratio));
       }

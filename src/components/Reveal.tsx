@@ -18,6 +18,7 @@ export function Reveal({
   const Cmp = motion[as] as typeof motion.div;
   return (
     <Cmp
+      data-reveal
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}

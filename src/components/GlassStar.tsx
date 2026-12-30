@@ -5,7 +5,16 @@ import { loadStarPath } from "../lib/star";
 type Fill = [number, number, number, number];
 
 /** The glass star from the home page. Each `true` lights one colour inside it. */
-export function GlassStar({ colors, burst }: { colors: boolean[]; burst: boolean }) {
+export function GlassStar({
+  colors,
+  burst,
+  push,
+}: {
+  colors: boolean[];
+  burst: boolean;
+  /** Turns it from outside: what is added here is used up as speed. */
+  push?: { current: number };
+}) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const input = useRef({ colors, burst, wake: () => {} });
 
@@ -35,11 +44,29 @@ export function GlassStar({ colors, burst }: { colors: boolean[]; burst: boolean
     let tiltY = 0;
     let aimX = 0;
     let aimY = 0;
+    // Measured only when they change: asking on every frame is slow on an old phone.
+    let canvasSize = 0;
+    let boxSize = 0;
+    let slow = 0;
+    let light = false;
+    let skip = false;
 
     function draw(now: number) {
       frame = 0;
       if (!stage || disposed) return;
       const still = calm.matches;
+      // A device that cannot keep up gets a smaller star picture, drawn every other frame.
+      if (!light && last) {
+        const late = now - last;
+        slow = late > 26 && late < 400 ? slow + 1 : Math.max(0, slow - 0.5);
+        if (slow > 20) {
+          light = true;
+          stage.resize(0.6);
+          // The page leaves out its slow colour fades too.
+          document.documentElement.dataset.slow = "";
+        }
+      }
+      if (light && !still && (skip = !skip)) return wake();
       const gap = Math.min(0.05, (now - last) / 1000);
       last = now;
       time += gap;
@@ -49,13 +76,18 @@ export function GlassStar({ colors, burst }: { colors: boolean[]; burst: boolean
       if (count > lit) speed += 5;
       lit = count;
       if (live.burst && !bursting) speed += 16;
+      if (push?.current) {
+        speed = Math.max(speed, Math.min(6.5, speed + push.current));
+        push.current = 0;
+      }
       bursting = live.burst;
 
       speed *= Math.exp(-1.9 * gap);
       spin += speed * gap;
       // Once the push fades, settle facing the visitor.
       const home = Math.round(spin / (Math.PI * 2)) * Math.PI * 2;
-      if (speed < 1.5) spin += (home - spin) * (1 - Math.exp(-2.5 * gap));
+      if (speed < (push ? 3 : 1.5))
+        spin += (home - spin) * (1 - Math.exp((push ? -6 : -2.5) * gap));
 
       const ease = still ? 1 : 1 - Math.exp(-4 * gap);
       fill.forEach((value, i) => {
@@ -64,14 +96,14 @@ export function GlassStar({ colors, burst }: { colors: boolean[]; burst: boolean
       tiltX += (aimX - tiltX) * ease;
       tiltY += (aimY - tiltY) * ease;
 
-      const size = el.clientWidth;
+      const size = canvasSize;
       stage.render({
         time,
         light: Number(document.documentElement.classList.contains("light")),
         star: {
           x: size / 2,
           y: size / 2,
-          size: box.clientWidth * 1.08,
+          size: boxSize * 1.08,
           alpha: 1,
           angle: still
             ? [0.12, -0.3, 0]
@@ -86,6 +118,11 @@ export function GlassStar({ colors, burst }: { colors: boolean[]; burst: boolean
         particles: null,
       });
       if (!still) wake();
+    }
+
+    function measure() {
+      canvasSize = el.clientWidth;
+      boxSize = box.clientWidth;
     }
 
     function wake() {
@@ -110,10 +147,12 @@ export function GlassStar({ colors, burst }: { colors: boolean[]; burst: boolean
       wake();
     });
     const size = new ResizeObserver(() => {
-      stage?.resize(1);
+      measure();
+      stage?.resize(light ? 0.6 : 1);
       wake();
     });
     const theme = new MutationObserver(wake);
+    calm.addEventListener("change", wake);
     window.addEventListener("pointermove", onMove, { passive: true });
     el.addEventListener("webglcontextlost", onLost);
 
@@ -122,6 +161,7 @@ export function GlassStar({ colors, burst }: { colors: boolean[]; burst: boolean
         if (disposed || !path) return;
         stage = createStage(el, path, innerWidth < 768, true);
         if (!stage) return;
+        measure();
         stage.resize(1);
         box.dataset.ready = "";
         watcher.observe(box);
@@ -138,10 +178,11 @@ export function GlassStar({ colors, burst }: { colors: boolean[]; burst: boolean
       watcher.disconnect();
       size.disconnect();
       theme.disconnect();
+      calm.removeEventListener("change", wake);
       window.removeEventListener("pointermove", onMove);
       el.removeEventListener("webglcontextlost", onLost);
     };
-  }, []);
+  }, [push]);
 
   return (
     <div className="s-glass">

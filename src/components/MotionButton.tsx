@@ -1,6 +1,6 @@
 import { setMotion } from "../lib/motion";
 
-/** Only visible when the device asks for less motion (see motion.css). */
+/** Turns the animations on or off (see motion.css). */
 export function MotionButton({ className = "" }: { className?: string }) {
   return (
     <button

@@ -858,3 +858,19 @@
     transform: translateY(2.2rem);
   }
 }
+
+/* Without the animations, on a wide screen, everything fills its row. */
+@media (min-width: 900px) {
+  html:not([data-motion]) {
+    .j-world {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .j-steps {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4rem 3rem;
+    }
+    .j-steps h3 {
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+    }
+  }
+}

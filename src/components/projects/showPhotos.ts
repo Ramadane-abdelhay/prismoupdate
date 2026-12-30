@@ -1,5 +1,5 @@
 import { clamp, mix, smooth } from "../../lib/ease";
-import type { Scene } from "../../lib/scenes";
+import { steadyScreen, type Scene } from "../../lib/scenes";
 import { ending } from "./ending";
 import { ENTER, GATHER, REVEAL, stayOf } from "./slides";
 
@@ -27,13 +27,13 @@ export function showPhotos(root: HTMLElement): Scene {
   return {
     section,
     parts: [...end.parts, ...cards.map(({ el }) => el)],
-    progress: (rect, screen) =>
-      (EARLY * screen - rect.top) / Math.max(1, rect.height - screen + EARLY * screen),
+    // In screens, counted from the length of the section, which never changes on its own.
+    progress: (rect, screen) => (EARLY - rect.top / screen) / total,
     measure() {
       const box = stage.getBoundingClientRect();
       width = box.width;
       height = box.height;
-      total = section.offsetHeight / innerHeight - 1 + EARLY;
+      total = Math.max(1, (section.offsetHeight - height) / steadyScreen() + EARLY);
       cards.forEach((card) => {
         card.el.style.display = "";
         const over = card.el.firstElementChild!.clientWidth - width;

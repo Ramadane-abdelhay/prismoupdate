@@ -1,6 +1,7 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { Moon, Sun } from "lucide-react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { Moon, Pause, Play, Sun } from "lucide-react";
+import { isMoving, setMotion, watchMotion } from "../lib/motion";
 import { starPolygon } from "../lib/star";
 
 const items = [
@@ -26,6 +27,7 @@ export function Navbar() {
     to === "/" ? loc.pathname === "/" : loc.pathname.startsWith(to),
   );
   const starAt = hovered ?? current;
+  const moving = useSyncExternalStore(watchMotion, isMoving, () => true);
 
   // Fold into a small pill on the way down, unfold on the way up.
   useEffect(() => {
@@ -182,6 +184,17 @@ export function Navbar() {
           </nav>
 
           <div className="n-actions">
+            <button
+              type="button"
+              className="n-motion"
+              role="switch"
+              aria-checked={moving}
+              aria-label="Animations"
+              title={moving ? "Turn off animations" : "Turn on animations"}
+              onClick={() => setMotion(!moving)}
+            >
+              {moving ? <Pause size={15} /> : <Play size={15} />}
+            </button>
             {themeSwitch}
             <Link to="/contact" className="n-cta">
               Start Vision
@@ -232,7 +245,21 @@ export function Navbar() {
         </nav>
         <div className="n-menu-end">
           <a href="mailto:hello@prismolab.studio">hello@prismolab.studio</a>
-          {themeSwitch}
+          <div className="n-switches">
+            <button
+              type="button"
+              className="n-animations"
+              role="switch"
+              aria-checked={moving}
+              onClick={() => setMotion(!moving)}
+            >
+              Animations
+              <span className="n-track" aria-hidden="true">
+                <span className="star-mask" />
+              </span>
+            </button>
+            {themeSwitch}
+          </div>
         </div>
       </div>
     </>
